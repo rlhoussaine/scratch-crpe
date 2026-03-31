@@ -1,35 +1,6 @@
 import { useState, useEffect } from 'react'
 import './ExercisePanel.css'
 
-const TYPE_LABELS = {
-  calcul: 'Programme de calcul',
-  quiz: 'QCM / Analyse',
-  geometrie: 'Géométrie',
-}
-
-const TYPE_COLORS = {
-  calcul: '#9966FF',
-  quiz: '#FF8C1A',
-  geometrie: '#4C97FF',
-}
-
-function getExerciseType(exercise) {
-  if (exercise.type === 'calcul') return 'calcul'
-  if (exercise.type === 'quiz') return 'quiz'
-  return 'geometrie'
-}
-
-function DifficultyStars({ level }) {
-  if (!level) return null
-  return (
-    <span className="difficulty-stars" title={`Difficulté : ${level}/5`}>
-      {[1, 2, 3, 4, 5].map((i) => (
-        <span key={i} className={i <= level ? 'star-on' : 'star-off'}>★</span>
-      ))}
-    </span>
-  )
-}
-
 export default function ExercisePanel({ exercise, activeSubIndex, onSubSelect }) {
   const [showHints, setShowHints] = useState(false)
   const [showAnswer, setShowAnswer] = useState(false)
@@ -45,15 +16,13 @@ export default function ExercisePanel({ exercise, activeSubIndex, onSubSelect })
         <div className="empty-panel-content">
           <div className="empty-panel-icon">📐</div>
           <p>Sélectionnez un exercice dans la liste de gauche</p>
-          <p className="empty-panel-hint">ou utilisez le <strong>mode libre</strong> pour explorer le simulateur</p>
         </div>
       </div>
     )
   }
 
-  const isQuiz = exercise.type === 'quiz'
   const activeSub = exercise.subExercises?.[activeSubIndex]
-  const exerciseType = getExerciseType(exercise)
+  const isQuiz = activeSub?.type === 'quiz' || (!activeSub && exercise.type === 'quiz')
 
   const description = activeSub?.description || exercise.description
   const question = activeSub?.question || exercise.question
@@ -65,40 +34,9 @@ export default function ExercisePanel({ exercise, activeSubIndex, onSubSelect })
       <div className="exercise-header">
         <div className="exercise-badges">
           <span className="exercise-year">{exercise.year}</span>
-          {exercise.groupement && (
-            <span className="exercise-groupement">G{exercise.groupement}</span>
-          )}
-          <span
-            className="badge-type"
-            style={{ background: TYPE_COLORS[exerciseType] }}
-          >
-            {TYPE_LABELS[exerciseType]}
-          </span>
-          {exercise.source === 'entrainement' && (
-            <span className="badge-entrainement">entraînement</span>
-          )}
-          {exercise.corrige?.difficulte && (
-            <DifficultyStars level={exercise.corrige.difficulte} />
-          )}
         </div>
         <h2>{exercise.title}</h2>
-        {exercise.sourceUrl && (
-          <a
-            className="exercise-source-link"
-            href={exercise.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Voir le sujet officiel ↗
-          </a>
-        )}
       </div>
-
-      {exercise.type === 'incomplete' && (
-        <div className="exercise-incomplete-banner">
-          Exercice reconstitué — certaines valeurs peuvent différer du sujet original.
-        </div>
-      )}
 
       {description && (
         <p className="exercise-description" style={{ whiteSpace: 'pre-line' }}>
@@ -114,7 +52,7 @@ export default function ExercisePanel({ exercise, activeSubIndex, onSubSelect })
               className={`sub-tab ${activeSubIndex === i ? 'active' : ''}`}
               onClick={() => onSubSelect(i)}
             >
-              {sub.subtitle || sub.label}
+              {sub.subtitle || sub.title || `Script ${i + 1}`}
             </button>
           ))}
         </div>
