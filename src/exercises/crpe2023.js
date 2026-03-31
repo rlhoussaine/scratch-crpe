@@ -137,6 +137,7 @@ export const exercises2023 = [
   {
     id: '2023-Suppl-4',
     year: 2023,
+    session: 'Suppl.',
     title: 'Script principal + Bloc Carré — transformation',
     description: "Un script principal appelle un bloc Carré. On souhaite modifier les lignes A, B, C pour obtenir un second carré EFGH décalé, puis identifier la transformation géométrique de ABCD vers EFGH.",
     subExercises: [

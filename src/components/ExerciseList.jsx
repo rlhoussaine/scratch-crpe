@@ -17,7 +17,7 @@ export default function ExerciseList({ selectedId, onSelect }) {
       <h1 className="exercise-list-title">CRPE Scratch</h1>
 
       <div className="filter-type-row">
-        {[['all', 'Tous'], ['geometrie', '△ Géom.'], ['calcul', '∑ Calcul']].map(([t, label]) => (
+        {[['all', 'Tous'], ['geometrie', 'Géométrie'], ['calcul', 'Calcul']].map(([t, label]) => (
           <button
             key={t}
             className={`filter-type-btn ${filterType === t ? 'active' : ''}`}
@@ -46,8 +46,14 @@ export default function ExerciseList({ selectedId, onSelect }) {
                       className={`exercise-item ${selectedId === ex.id ? 'active' : ''}`}
                       onClick={() => onSelect(ex)}
                     >
-                      <span className="ex-type-icon">{type === 'calcul' ? '∑' : '△'}</span>
-                      <span className="ex-title">{ex.title}</span>
+                      <span className="ex-title">
+                        {ex.groupement
+                          ? `G${ex.groupement} — `
+                          : ex.session
+                            ? `${ex.session} — `
+                            : ''}
+                        {ex.title}
+                      </span>
                       {ex.source === 'entrainement' && (
                         <span className="badge-entrainement" title="Exercice d'entraînement">★</span>
                       )}

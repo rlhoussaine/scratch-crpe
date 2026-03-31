@@ -2,6 +2,7 @@ export const exercises2025 = [
   {
     id: '2025-S2-5',
     year: 2025,
+    session: 'Suppl.',
     title: 'Bloc triangle + patron pyramide carrée',
     description: "La directrice fabrique des bougies avec des moules pyramidaux (base carrée, toutes arêtes = 4 cm). 10 pas = 1 cm.",
     subExercises: [
@@ -65,11 +66,18 @@ export const exercises2025 = [
             ]
           },
           { type: 'styloRelever', args: [], category: 'pen' },
-          // 4 triangles sur chaque côté
+          // Repartir du début du 1er côté pour tracer les 4 triangles
+          { type: 'allerA', args: [-20, -20], category: 'motion' },
+          { type: 'orienter', args: [90], category: 'motion' },
           {
             type: 'repeter', args: [4], category: 'control',
             body: [
+              // Pointer vers l'extérieur du côté courant
+              { type: 'tournerGauche', args: [90], category: 'motion' },
               { type: 'appelerBloc', args: ['Triangle'], category: 'custom' },
+              // Revenir dans le sens du côté
+              { type: 'tournerDroite', args: [90], category: 'motion' },
+              // Avancer le long du côté et tourner pour le côté suivant
               { type: 'avancer', args: [40], category: 'motion' },
               { type: 'tournerDroite', args: [90], category: 'motion' },
             ]
