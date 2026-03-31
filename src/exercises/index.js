@@ -1,18 +1,28 @@
-import { exercises2022 } from './crpe2022'
-import { exercises2023 } from './crpe2023'
-import { exercises2024 } from './crpe2024'
-import { exercises2025 } from './crpe2025'
+import { exercise2022G1 } from './2022/g1'
+import { exercise2022G2 } from './2022/g2'
+import { exercise2022G3 } from './2022/g3'
+import { exercise2022Suppl } from './2022/suppl'
+import { exercise2023G1 } from './2023/g1'
+import { exercise2023G3 } from './2023/g3'
+import { exercise2023Suppl } from './2023/suppl'
+import { exercise2024G1 } from './2024/g1'
+import { exercise2024G2 } from './2024/g2'
+import { exercise2024G3 } from './2024/g3'
+import { exercise2024Suppl } from './2024/suppl'
+import { exercise2025G1 } from './2025/g1'
+import { exercise2025G2 } from './2025/g2'
+import { exercise2025Suppl } from './2025/suppl'
 
 export const allExercises = [
-  ...exercises2022,
-  ...exercises2023,
-  ...exercises2024,
-  ...exercises2025,
+  exercise2022G1, exercise2022G2, exercise2022G3, exercise2022Suppl,
+  exercise2023G1, exercise2023G3, exercise2023Suppl,
+  exercise2024G1, exercise2024G2, exercise2024G3, exercise2024Suppl,
+  exercise2025G1, exercise2025G2, exercise2025Suppl,
 ]
 
 export const exercisesByYear = {
-  2022: exercises2022,
-  2023: exercises2023,
-  2024: exercises2024,
-  2025: exercises2025,
+  2022: [exercise2022G1, exercise2022G2, exercise2022G3, exercise2022Suppl],
+  2023: [exercise2023G1, exercise2023G3, exercise2023Suppl],
+  2024: [exercise2024G1, exercise2024G2, exercise2024G3, exercise2024Suppl],
+  2025: [exercise2025G1, exercise2025G2, exercise2025Suppl],
 }

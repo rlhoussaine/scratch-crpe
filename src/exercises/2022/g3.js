@@ -1,0 +1,70 @@
+export const exercise2022G3 = {
+  id: '2022-g3-tirets',
+  year: 2022,
+  groupement: 3,
+  title: 'Tirets et transformations',
+  sourceUrl: 'https://www.devenirenseignant.gouv.fr/les-sujets-des-epreuves-ecrites-du-crpe-externe-et-du-crpe-externe-special-899',
+  description: "Un programme Scratch trace des tirets. Le lutin est initialement orienté vers la droite (90°).",
+  subExercises: [
+    {
+      id: '2022-g3-tirets-q1',
+      subtitle: 'Q1 — Figure originale',
+      description: 'Exécuter le programme tel quel : le lutin trace un tiret, avance sans tracer, puis tourne de 90°. Répéter 4 fois.',
+      question: 'Représenter la figure obtenue (1 mm = 1 pixel).',
+      blocks: [
+        { type: 'orienter', args: [90], category: 'motion' },
+        { type: 'styloPoser', category: 'pen' },
+        { type: 'repeter', args: [4], category: 'control', body: [
+          { type: 'avancer', args: [10], category: 'motion' },
+          { type: 'styloRelever', category: 'pen' },
+          { type: 'avancer', args: [10], category: 'motion' },
+          { type: 'tournerDroite', args: [90], category: 'motion' },
+          { type: 'styloPoser', category: 'pen' },
+        ]},
+      ],
+      answer: 'On obtient un L composé de 4 tirets formant un carré ouvert.',
+    },
+    {
+      id: '2022-g3-tirets-q2',
+      subtitle: 'Q2 — Tirets en ligne',
+      description: 'Marie modifie le programme : répéter 8 fois, sans tourner.',
+      question: 'Quelles modifications apporter pour obtenir 8 tirets alignés horizontalement ?',
+      blocks: [
+        { type: 'orienter', args: [90], category: 'motion' },
+        { type: 'styloPoser', category: 'pen' },
+        { type: 'repeter', args: [8], category: 'control', body: [
+          { type: 'avancer', args: [10], category: 'motion' },
+          { type: 'styloRelever', category: 'pen' },
+          { type: 'avancer', args: [10], category: 'motion' },
+          { type: 'styloPoser', category: 'pen' },
+        ]},
+      ],
+      answer: "Supprimer le bloc 'tourner' et passer le répéter à 8 fois.",
+    },
+    {
+      id: '2022-g3-tirets-q3',
+      subtitle: 'Q3 — Tirets en étoile',
+      description: 'Lo modifie le programme pour obtenir des tirets en étoile. Tourner de 45° au lieu de 90°, répéter 8 fois.',
+      question: "Quelles modifications pour obtenir une étoile de tirets ? Quelle transformation géométrique passe d'un tiret à l'autre ?",
+      blocks: [
+        { type: 'orienter', args: [90], category: 'motion' },
+        { type: 'styloPoser', category: 'pen' },
+        { type: 'repeter', args: [8], category: 'control', body: [
+          { type: 'avancer', args: [10], category: 'motion' },
+          { type: 'styloRelever', category: 'pen' },
+          { type: 'avancer', args: [10], category: 'motion' },
+          { type: 'tournerDroite', args: [45], category: 'motion' },
+          { type: 'styloPoser', category: 'pen' },
+        ]},
+      ],
+      answer: 'Changer 90° en 45° et répéter 8 fois. La transformation est une rotation de 45°.',
+    },
+  ],
+  blocks: [],
+  hints: [
+    'Q1 : Le lutin trace un tiret de 10 px, avance sans tracer de 10 px, puis tourne de 90°.',
+    'Q2 : Sans le bloc tourner, les tirets restent alignés horizontalement.',
+    'Q3 : Avec 45° au lieu de 90°, les tirets forment une étoile (8 × 45° = 360°).',
+  ],
+  answer: 'Q1 : carré ouvert de tirets. Q2 : 8 tirets en ligne. Q3 : étoile de tirets (rotation de 45°).',
+}
