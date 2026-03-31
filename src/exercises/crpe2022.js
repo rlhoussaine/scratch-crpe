@@ -200,6 +200,7 @@ export const exercises2022 = [
   {
     id: '2022-S4-4a',
     year: 2022,
+    session: 'Suppl.',
     title: 'Patron de cube — Bloc carré',
     description: "Un élève souhaite construire le patron d'un cube de 3 cm de côté avec Scratch. 1 pas = 0,05 cm donc 3 cm = 60 pas.",
     question: "Compléter le bloc `carré` : avancer de combien de pas ? Tourner de combien de degrés ? Répéter combien de fois ?",
@@ -243,10 +244,10 @@ export const exercises2022 = [
   {
     id: '2022-S4-4b',
     year: 2022,
+    session: 'Suppl.',
     title: 'Patron de cube — Algorithme en T',
     description: "Un deuxième algorithme trace un autre patron de cube avec répétitions imbriquées.",
     question: "Dessiner le patron obtenu par ce programme : répéter 3 fois [appeler carré, ajouter -60 à x], puis répéter 2 fois [ajouter -60 à y, appeler carré].",
-    type: 'quiz',
     blocks: [
       {
         type: 'definirBloc', args: ['carré'], category: 'custom',
