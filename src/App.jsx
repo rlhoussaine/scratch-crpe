@@ -8,26 +8,12 @@ import TurtleCanvas from './components/TurtleCanvas'
 import Toolbar from './components/Toolbar'
 import VariablePanel from './components/VariablePanel'
 import AskModal from './components/AskModal'
-import BlockPalette from './components/BlockPalette'
 import './App.css'
-
-function deepClone(obj) {
-  return JSON.parse(JSON.stringify(obj))
-}
-
-function setValueAtPath(arr, path, val) {
-  let target = arr
-  for (let i = 0; i < path.length - 1; i++) {
-    target = target[path[i]]
-  }
-  target[path[path.length - 1]] = val
-}
 
 export default function App() {
   const engineRef = useRef(new TurtleEngine())
   const cancelRef = useRef(false)
 
-  // Exercise state
   const [selectedExercise, setSelectedExercise] = useState(null)
   const [activeSubIndex, setActiveSubIndex] = useState(0)
   const [segments, setSegments] = useState([])
@@ -35,7 +21,6 @@ export default function App() {
   const [activePath, setActivePath] = useState(null)
   const [isRunning, setIsRunning] = useState(false)
   const [animDelay, setAnimDelay] = useState(300)
-  const [editedBlocks, setEditedBlocks] = useState(null)
   const [variables, setVariables] = useState({})
   const [askModal, setAskModal] = useState(null)
 
@@ -43,12 +28,10 @@ export default function App() {
     ? selectedExercise.subExercises[activeSubIndex]?.blocks ?? []
     : selectedExercise?.blocks ?? []
 
-  const displayBlocks = editedBlocks ?? activeBlocks
-
   const activeSub = selectedExercise?.subExercises?.[activeSubIndex]
   const isQuiz = activeSub?.type === 'quiz' || (!activeSub && selectedExercise?.type === 'quiz')
   const isCalcul = selectedExercise?.type === 'calcul' && !isQuiz
-  const hasBlocks = displayBlocks && displayBlocks.length > 0
+  const hasBlocks = activeBlocks && activeBlocks.length > 0
   const showCanvas = selectedExercise && !isQuiz
   const showBlocksReadOnly = selectedExercise && isQuiz && hasBlocks
 
@@ -65,13 +48,6 @@ export default function App() {
     setAskModal(null)
   }, [askModal])
 
-  const handleEditBlock = useCallback((path, newValue) => {
-    const base = editedBlocks ?? activeBlocks
-    const copy = deepClone(base)
-    setValueAtPath(copy, path, newValue)
-    setEditedBlocks(copy)
-  }, [editedBlocks, activeBlocks])
-
   const handleRun = useCallback(async () => {
     if (!selectedExercise || isQuiz || isRunning) return
     setIsRunning(true)
@@ -85,7 +61,7 @@ export default function App() {
     setVariables(vars)
 
     await runBlocksAnimated(
-      displayBlocks,
+      activeBlocks,
       engine,
       vars,
       (path) => { setActivePath(path) },
@@ -106,7 +82,7 @@ export default function App() {
     setVariables({ ...vars })
     setActivePath(null)
     setIsRunning(false)
-  }, [selectedExercise, displayBlocks, isQuiz, isRunning, animDelay, askCallback])
+  }, [selectedExercise, activeBlocks, isQuiz, isRunning, animDelay, askCallback])
 
   const handleStop = useCallback(() => {
     cancelRef.current = true
@@ -122,19 +98,9 @@ export default function App() {
     setVariables({})
   }, [])
 
-  const handleResetExercise = useCallback(() => {
-    setEditedBlocks(null)
-    const engine = engineRef.current
-    engine.reset()
-    setSegments([])
-    setTurtleState(engine.getState())
-    setVariables({})
-  }, [])
-
   const handleSelect = useCallback((exercise) => {
     setSelectedExercise(exercise)
     setActiveSubIndex(0)
-    setEditedBlocks(null)
     const engine = engineRef.current
     engine.reset()
     setSegments([])
@@ -144,32 +110,11 @@ export default function App() {
 
   const handleSubSelect = useCallback((i) => {
     setActiveSubIndex(i)
-    setEditedBlocks(null)
     const engine = engineRef.current
     engine.reset()
     setSegments([])
     setTurtleState(engine.getState())
     setVariables({})
-  }, [])
-
-  const handleDropBlock = useCallback((e) => {
-    e.preventDefault()
-    const data = e.dataTransfer.getData('application/scratch-block')
-    if (!data) return
-    try {
-      const newBlock = JSON.parse(data)
-      const base = editedBlocks ?? activeBlocks
-      const copy = deepClone(base)
-      copy.push(newBlock)
-      setEditedBlocks(copy)
-    } catch { /* ignore invalid data */ }
-  }, [editedBlocks, activeBlocks])
-
-  const handleDragOver = useCallback((e) => {
-    if (e.dataTransfer.types.includes('application/scratch-block')) {
-      e.preventDefault()
-      e.dataTransfer.dropEffect = 'copy'
-    }
   }, [])
 
   return (
@@ -201,32 +146,24 @@ export default function App() {
             <div className="workspace workspace-readonly">
               <div className="scripts-area">
                 <div className="readonly-label">Programme Scratch à analyser</div>
-                <BlockSequence blocks={displayBlocks} />
+                <BlockSequence blocks={activeBlocks} />
               </div>
             </div>
           )}
-          {showCanvas && displayBlocks.length > 0 && (
+          {showCanvas && activeBlocks.length > 0 && (
             <div className="workspace">
-              <BlockPalette />
-              <div
-                className="scripts-area"
-                onDrop={handleDropBlock}
-                onDragOver={handleDragOver}
-              >
+              <div className="scripts-area">
                 <BlockSequence
-                  blocks={displayBlocks}
+                  blocks={activeBlocks}
                   activePath={activePath}
-                  onEditBlock={handleEditBlock}
                 />
                 <Toolbar
                   onRun={handleRun}
                   onStop={handleStop}
                   onResetCanvas={handleResetCanvas}
-                  onResetExercise={handleResetExercise}
                   isRunning={isRunning}
                   animDelay={animDelay}
                   onSpeedChange={setAnimDelay}
-                  hasEdits={editedBlocks !== null}
                 />
               </div>
               <div className="canvas-area">
@@ -238,7 +175,7 @@ export default function App() {
               </div>
             </div>
           )}
-          {showCanvas && displayBlocks.length === 0 && selectedExercise?.subExercises && (
+          {showCanvas && activeBlocks.length === 0 && selectedExercise?.subExercises && (
             <div className="exercise-panel exercise-panel-empty">
               <p>Sélectionnez une question ci-dessus pour voir les blocs</p>
             </div>

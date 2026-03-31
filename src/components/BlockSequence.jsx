@@ -1,7 +1,7 @@
 import Block from './Block'
 import './BlockSequence.css'
 
-export default function BlockSequence({ blocks, activePath, onEditBlock }) {
+export default function BlockSequence({ blocks, activePath }) {
   if (!blocks || blocks.length === 0) return null
 
   return (
@@ -24,8 +24,6 @@ export default function BlockSequence({ blocks, activePath, onEditBlock }) {
           block={block}
           activePath={activePath}
           blockPath={[i]}
-          onEditBlock={onEditBlock}
-          path={[i]}
         />
       ))}
     </div>
