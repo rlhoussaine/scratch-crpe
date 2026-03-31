@@ -138,6 +138,7 @@ export const exercises2024 = [
   {
     id: '2024-mat4-touches',
     year: 2024,
+    session: 'Suppl.',
     title: 'Segments directionnels — Touches a, b, c',
     sourceUrl: 'https://www.devenirenseignant.gouv.fr/les-sujets-des-epreuves-ecrites-du-crpe-externe-et-du-crpe-externe-special-899',
     description: "EST MAT 4 (Supplémentaire Créteil-Versailles), Exercice 3 — Trois programmes Scratch associés aux touches a, b, c tracent des segments. Touche a : horizontal droite 40 pas. Touche b : vertical haut 40 pas. Touche c : L inversé (droite 40 + descente 40).",
