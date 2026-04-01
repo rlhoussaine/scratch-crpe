@@ -1,8 +1,7 @@
 import './Toolbar.css'
 
-export default function Toolbar({ onRun, onStop, onResetCanvas, onResetExercise, isRunning, animDelay, onSpeedChange, hasEdits }) {
-  // Invert the slider: high slider value = low delay = fast
-  const maxDelay = 850 // 50 + 800
+export default function Toolbar({ onRun, onStop, onResetCanvas, isRunning, animDelay, onSpeedChange }) {
+  const maxDelay = 850
   const sliderValue = maxDelay - animDelay
 
   return (
@@ -22,11 +21,6 @@ export default function Toolbar({ onRun, onStop, onResetCanvas, onResetExercise,
         <button className="toolbar-btn toolbar-reset" onClick={onResetCanvas} disabled={isRunning}>
           Réinitialiser le canvas
         </button>
-        {hasEdits && (
-          <button className="toolbar-btn toolbar-reset-exercise" onClick={onResetExercise} disabled={isRunning}>
-            Remettre l&apos;exercice
-          </button>
-        )}
       </div>
       <div className="speed-control">
         <label>Vitesse :</label>

@@ -31,25 +31,9 @@ function ExprDisplay({ val }) {
   return <span>{JSON.stringify(val)}</span>
 }
 
-function ArgDisplay({ val, argIndex, path, onEditBlock }) {
+function ArgDisplay({ val }) {
   if (val && typeof val === 'object') {
     return <ExprDisplay val={val} />
-  }
-  if (typeof val === 'number' && onEditBlock) {
-    return (
-      <input
-        type="number"
-        className="block-arg-input"
-        value={val}
-        onChange={(e) => {
-          const newVal = Number(e.target.value)
-          if (!isNaN(newVal)) {
-            onEditBlock([...path, 'args', argIndex], newVal)
-          }
-        }}
-        onClick={(e) => e.stopPropagation()}
-      />
-    )
   }
   return <span>{String(val)}</span>
 }
@@ -80,43 +64,42 @@ function ConditionDisplay({ cond }) {
 }
 
 const LABELS = {
-  avancer: (args, path, onEdit) => <>avancer de <ArgDisplay val={args[0]} argIndex={0} path={path} onEditBlock={onEdit} /> pas</>,
-  reculer: (args, path, onEdit) => <>reculer de <ArgDisplay val={args[0]} argIndex={0} path={path} onEditBlock={onEdit} /> pas</>,
-  tournerDroite: (args, path, onEdit) => <>tourner &#8635; de <ArgDisplay val={args[0]} argIndex={0} path={path} onEditBlock={onEdit} /> degr&eacute;s</>,
-  tournerGauche: (args, path, onEdit) => <>tourner &#8634; de <ArgDisplay val={args[0]} argIndex={0} path={path} onEditBlock={onEdit} /> degr&eacute;s</>,
-  allerA: (args, path, onEdit) => <>aller &agrave; x: <ArgDisplay val={args[0]} argIndex={0} path={path} onEditBlock={onEdit} /> y: <ArgDisplay val={args[1]} argIndex={1} path={path} onEditBlock={onEdit} /></>,
-  orienter: (args, path, onEdit) => <>s&apos;orienter &agrave; <ArgDisplay val={args[0]} argIndex={0} path={path} onEditBlock={onEdit} /></>,
+  avancer: (args) => <>avancer de <ArgDisplay val={args[0]} /> pas</>,
+  reculer: (args) => <>reculer de <ArgDisplay val={args[0]} /> pas</>,
+  tournerDroite: (args) => <>tourner &#8635; de <ArgDisplay val={args[0]} /> degr&eacute;s</>,
+  tournerGauche: (args) => <>tourner &#8634; de <ArgDisplay val={args[0]} /> degr&eacute;s</>,
+  allerA: (args) => <>aller &agrave; x: <ArgDisplay val={args[0]} /> y: <ArgDisplay val={args[1]} /></>,
+  orienter: (args) => <>s&apos;orienter &agrave; <ArgDisplay val={args[0]} /></>,
   styloPoser: () => "stylo en position d'écriture",
   styloRelever: () => 'relever le stylo',
-  setCouleur: (args, path, onEdit) => <>mettre la couleur du stylo &agrave; <ArgDisplay val={args[0]} argIndex={0} path={path} onEditBlock={onEdit} /></>,
-  setEpaisseur: (args, path, onEdit) => <>mettre la taille du stylo &agrave; <ArgDisplay val={args[0]} argIndex={0} path={path} onEditBlock={onEdit} /></>,
-  repeter: (args, path, onEdit) => <>r&eacute;p&eacute;ter <ArgDisplay val={args[0]} argIndex={0} path={path} onEditBlock={onEdit} /> fois</>,
+  setCouleur: (args) => <>mettre la couleur du stylo &agrave; <ArgDisplay val={args[0]} /></>,
+  setEpaisseur: (args) => <>mettre la taille du stylo &agrave; <ArgDisplay val={args[0]} /></>,
+  repeter: (args) => <>r&eacute;p&eacute;ter <ArgDisplay val={args[0]} /> fois</>,
   repeterJusqua: (args) => <>r&eacute;p&eacute;ter jusqu&apos;&agrave; <ConditionDisplay cond={args[0]} /></>,
   si: (args) => <>si <ConditionDisplay cond={args[0]} /> alors</>,
   siSinon: (args) => <>si <ConditionDisplay cond={args[0]} /> alors</>,
-  mettreVariable: (args, path, onEdit) => <>mettre {args[0]} &agrave; <ArgDisplay val={args[1]} argIndex={1} path={path} onEditBlock={onEdit} /></>,
+  mettreVariable: (args) => <>mettre {args[0]} &agrave; <ArgDisplay val={args[1]} /></>,
   mettreVariableOp: (args) => <>mettre {args[0]} &agrave; <ExprDisplay val={args[1]} /> {args[2]} <ExprDisplay val={args[3]} /></>,
   mettreVariableComp: (args) => <>mettre {args[0]} &agrave; <ExprDisplay val={args[1]} /> {args[2]} <ExprDisplay val={args[3]} /></>,
-  ajouterVariable: (args, path, onEdit) => <>ajouter <ArgDisplay val={args[1]} argIndex={1} path={path} onEditBlock={onEdit} /> &agrave; {args[0]}</>,
-  ajouterX: (args, path, onEdit) => <>ajouter <ArgDisplay val={args[0]} argIndex={0} path={path} onEditBlock={onEdit} /> &agrave; x</>,
-  ajouterY: (args, path, onEdit) => <>ajouter <ArgDisplay val={args[0]} argIndex={0} path={path} onEditBlock={onEdit} /> &agrave; y</>,
+  ajouterVariable: (args) => <>ajouter <ArgDisplay val={args[1]} /> &agrave; {args[0]}</>,
+  ajouterX: (args) => <>ajouter <ArgDisplay val={args[0]} /> &agrave; x</>,
+  ajouterY: (args) => <>ajouter <ArgDisplay val={args[0]} /> &agrave; y</>,
   definirBloc: (args) => <>d&eacute;finir {args[0]}</>,
   appelerBloc: (args) => <>{args[0]}</>,
   effacer: () => 'tout effacer',
-  demander: (args, path, onEdit) => <>demander {args[0]} (d&eacute;faut : <ArgDisplay val={args[1]} argIndex={1} path={path} onEditBlock={onEdit} />)</>,
+  demander: (args) => <>demander {args[0]} (d&eacute;faut : <ArgDisplay val={args[1]} />)</>,
   dire: (args) => <>dire <ExprDisplay val={args[0]} /></>,
 }
 
 const C_SHAPE_BLOCKS = ['repeter', 'definirBloc', 'si', 'repeterJusqua']
 
-export default function Block({ block, depth = 0, activePath, blockPath = [], onEditBlock, path = [] }) {
+export default function Block({ block, depth = 0, activePath, blockPath = [] }) {
   const { type, args = [], category = 'motion', body } = block
   const color = type === 'dire' ? '#9966FF' : getCategoryColor(category)
   const labelFn = LABELS[type]
-  const label = labelFn ? labelFn(args, path, onEditBlock) : type
+  const label = labelFn ? labelFn(args) : type
   const isActive = pathStartsWith(activePath, blockPath)
 
-  // si_sinon has body + elseBody
   if (type === 'siSinon') {
     return (
       <div className={`block block-c ${isActive ? 'block-active' : ''}`} style={{ '--block-color': color }}>
@@ -129,8 +112,6 @@ export default function Block({ block, depth = 0, activePath, blockPath = [], on
               depth={depth + 1}
               activePath={activePath}
               blockPath={[...blockPath, 'body', i]}
-              onEditBlock={onEditBlock}
-              path={[...path, 'body', i]}
             />
           ))}
         </div>
@@ -143,8 +124,6 @@ export default function Block({ block, depth = 0, activePath, blockPath = [], on
               depth={depth + 1}
               activePath={activePath}
               blockPath={[...blockPath, 'elseBody', i]}
-              onEditBlock={onEditBlock}
-              path={[...path, 'elseBody', i]}
             />
           ))}
         </div>
@@ -165,8 +144,6 @@ export default function Block({ block, depth = 0, activePath, blockPath = [], on
               depth={depth + 1}
               activePath={activePath}
               blockPath={[...blockPath, 'body', i]}
-              onEditBlock={onEditBlock}
-              path={[...path, 'body', i]}
             />
           ))}
         </div>
