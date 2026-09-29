@@ -1,28 +1,61 @@
-import { exercise2022G1 } from './2022/g1'
-import { exercise2022G2 } from './2022/g2'
-import { exercise2022G3 } from './2022/g3'
-import { exercise2022Suppl } from './2022/suppl'
-import { exercise2023G1 } from './2023/g1'
-import { exercise2023G3 } from './2023/g3'
-import { exercise2023Suppl } from './2023/suppl'
-import { exercise2024G1 } from './2024/g1'
-import { exercise2024G2 } from './2024/g2'
-import { exercise2024G3 } from './2024/g3'
-import { exercise2024Suppl } from './2024/suppl'
-import { exercise2025G1 } from './2025/g1'
-import { exercise2025G2 } from './2025/g2'
-import { exercise2025Suppl } from './2025/suppl'
+import ex2022mat1 from './2022-mat1.js'
+import ex2022mat3 from './2022-mat3.js'
+import ex2023mat1 from './2023-mat1.js'
+import ex2023mat2 from './2023-mat2.js'
+import ex2023mat3 from './2023-mat3.js'
+import ex2024mat1 from './2024-mat1.js'
+import ex2024mat2 from './2024-mat2.js'
+import ex2024mat3 from './2024-mat3.js'
+import ex2025mat1 from './2025-mat1.js'
+import ex2025mat2 from './2025-mat2.js'
+import ex2025mat3 from './2025-mat3.js'
+import ex2025mat4 from './2025-mat4.js'
+import ex2026bac3 from './2026-bac3.js'
+import ex2026mat1 from './2026-mat1.js'
+import ex2026mat2 from './2026-mat2.js'
+import ex2026mat4 from './2026-mat4.js'
 
-export const allExercises = [
-  exercise2022G1, exercise2022G2, exercise2022G3, exercise2022Suppl,
-  exercise2023G1, exercise2023G3, exercise2023Suppl,
-  exercise2024G1, exercise2024G2, exercise2024G3, exercise2024Suppl,
-  exercise2025G1, exercise2025G2, exercise2025Suppl,
+export const SOURCE_URL =
+  'https://www.devenirenseignant.gouv.fr/les-sujets-des-epreuves-ecrites-du-crpe-externe-et-du-crpe-externe-special-899'
+
+/** Exercices Scratch extraits des annales, par ordre chronologique. */
+export const exercises = [
+  ex2022mat1, ex2022mat3,
+  ex2023mat1, ex2023mat2, ex2023mat3,
+  ex2024mat1, ex2024mat2, ex2024mat3,
+  ex2025mat1, ex2025mat2, ex2025mat3, ex2025mat4,
+  ex2026mat1, ex2026mat2, ex2026mat4, ex2026bac3,
 ]
 
-export const exercisesByYear = {
-  2022: [exercise2022G1, exercise2022G2, exercise2022G3, exercise2022Suppl],
-  2023: [exercise2023G1, exercise2023G3, exercise2023Suppl],
-  2024: [exercise2024G1, exercise2024G2, exercise2024G3, exercise2024Suppl],
-  2025: [exercise2025G1, exercise2025G2, exercise2025Suppl],
-}
+/**
+ * Sujets de mathématiques dépouillés (groupements EST MAT n et nouvelle
+ * épreuve BAC+3), y compris ceux qui ne contiennent pas d'exercice Scratch.
+ */
+export const sujets = [
+  { session: 2022, sujet: 'EST MAT 1' },
+  { session: 2022, sujet: 'EST MAT 3' },
+  { session: 2023, sujet: 'EST MAT 1' },
+  { session: 2023, sujet: 'EST MAT 2' },
+  { session: 2023, sujet: 'EST MAT 3' },
+  { session: 2024, sujet: 'EST MAT 1' },
+  { session: 2024, sujet: 'EST MAT 2' },
+  { session: 2024, sujet: 'EST MAT 3' },
+  { session: 2025, sujet: 'EST MAT 1' },
+  { session: 2025, sujet: 'EST MAT 2' },
+  { session: 2025, sujet: 'EST MAT 3' },
+  { session: 2025, sujet: 'EST MAT 4' },
+  { session: 2026, sujet: 'EST MAT 1' },
+  { session: 2026, sujet: 'EST MAT 2' },
+  { session: 2026, sujet: 'EST MAT 3', remarque: 'pas d\'exercice Scratch (tableur uniquement)' },
+  { session: 2026, sujet: 'EST MAT 4' },
+  { session: 2026, sujet: 'BAC+3 · 1re épreuve (26-0914)', remarque: 'pas d\'exercice Scratch' },
+  { session: 2026, sujet: 'BAC+3 · 1re épreuve (26-0915)' },
+  { session: 2026, sujet: 'BAC+3 · 1re épreuve (26-0916)', remarque: 'pas d\'exercice Scratch (tableur uniquement)' },
+].map((s) => ({ ...s, exercices: exercises.filter((e) => e.session === s.session && e.sujet === s.sujet) }))
+
+export const sessions = [...new Set(sujets.map((s) => s.session))]
+
+export const findExercise = (id) => exercises.find((e) => e.id === id) ?? null
+
+/** Identifiant stable d'une question (pour la progression). */
+export const questionKey = (exercise, question) => `${exercise.id}#${question.num}`
