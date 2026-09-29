@@ -23,6 +23,7 @@ export default {
   titre: 'Triangles de tailles différentes',
   theme: 'trace',
   notions: ['bloc personnalisé', 'variable', 'boucle', 'triangle équilatéral', 'hexagone'],
+  image: 'enonces/2023-mat1-ex3.webp',
   echelle: '1 cm pour 20 pas',
   enonce: `On donne le programme ci-contre qui permet de tracer des triangles de tailles différentes. Ce programme comporte une variable nommée « côté ». Les longueurs sont données en pixels.
 

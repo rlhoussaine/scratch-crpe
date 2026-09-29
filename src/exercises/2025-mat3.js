@@ -34,8 +34,8 @@ export default {
 
 On rappelle que « s'orienter à 90 » signifie s'orienter vers la droite.`,
   programmes: [
-    { id: 'bloc', titre: 'Bloc « triangle » (lignes L1 et L2)', code: triangle('[L1]', '[L2]') },
-    { id: 'script', titre: 'Script (lignes L3, L4 et L5)', code: script('[L3]', '[L4]', '[L5]') },
+    { id: 'bloc', titre: 'Bloc « triangle »', code: triangle('[L1]', '[L2]'), etiquettes: { 2: 'L1', 4: 'L2' } },
+    { id: 'script', titre: 'Script', code: script('[L3]', '[L4]', '[L5]'), etiquettes: { 6: 'L3', 8: 'L4', 9: 'L5' } },
   ],
   questions: [
     {

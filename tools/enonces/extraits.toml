@@ -18,6 +18,34 @@ debut = "EXERCICE 4"
 fin = "Deuxième épreuve écrite du CRPE"
 
 [[extrait]]
+id = "2023-mat1-ex3"
+session = 2023
+sujet = "EST MAT 1"
+debut = "EXERCICE 3"
+fin = "EXERCICE 4"
+
+[[extrait]]
+id = "2023-mat2-ex3"
+session = 2023
+sujet = "EST MAT 2"
+debut = "EXERCICE 3"
+fin = "EXERCICE 4"
+
+[[extrait]]
+id = "2023-mat3-ex3"
+session = 2023
+sujet = "EST MAT 3"
+debut = "EXERCICE 3"
+fin = "EXERCICE 4"
+
+[[extrait]]
+id = "2023-mat4-ex4"
+session = 2023
+sujet = "EST MAT 4"
+debut = "EXERCICE 4"
+fin = "EXERCICE 5"
+
+[[extrait]]
 id = "2024-mat1-ex5"
 session = 2024
 sujet = "EST MAT 1"
@@ -38,6 +66,13 @@ session = 2024
 sujet = "EST MAT 3"
 debut = "EXERCICE 4"
 fin = "EXERCICE 5"
+
+[[extrait]]
+id = "2024-mat4-ex3"
+session = 2024
+sujet = "EST MAT 4"
+debut = "EXERCICE 3"
+fin = "EXERCICE 4"
 
 [[extrait]]
 id = "2025-mat1-ex6"

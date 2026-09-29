@@ -6,10 +6,11 @@ officiels, avec pour chacun :
 
 - l'**énoncé** et l'**extrait du sujet original** ;
 - les **programmes** affichés comme dans Scratch (numéros de ligne quand le
-  sujet y fait référence) et les figures proposées ;
+  sujet y fait référence : 7, « Ligne A », L1…) et les figures proposées ;
 - un **atelier** par question : éditeur de blocs façon Scratch 3, scène animée,
-  exécution pas à pas, cases à compléter (A, B, M, L7…) et **vérification
-  automatique** de la construction (tracé ou résultats comparés à la solution) ;
+  exécution pas à pas, cases à compléter (A, B, M, L7…), programmes
+  déclenchés au clavier et **vérification automatique** de la construction
+  (tracé, résultats ou enchaînement de touches comparés à la solution) ;
 - une **correction** rédigée, dont les réponses chiffrées sont confirmées par
   exécution dans les tests.
 
@@ -33,9 +34,11 @@ Le déploiement sur GitHub Pages est automatique à chaque push sur `main`
 | 2023 | EST MAT 1 | Ex. 3 — triangles de tailles différentes | tracé | hexagones |
 | 2023 | EST MAT 2 | Ex. 3 — deux programmes de calcul | calcul | programme B (prolongement) |
 | 2023 | EST MAT 3 | Ex. 3 — guirlande et étoile à cinq branches | tracé | lignes 7 et 9, périmètre double |
+| 2023 | EST MAT 4 (suppl.) | Ex. 4 — script principal et bloc « Carré » | tracé | lignes A, B et C |
 | 2024 | EST MAT 1 | Ex. 5 B — figure sur un géoplan | tracé | A, B, C |
 | 2024 | EST MAT 2 | Ex. 3 — programme de calcul à compléter | calcul | lignes 4 et 5 |
 | 2024 | EST MAT 3 | Ex. 4 — figure de base : carré → triangle | tracé | bloc modifié |
+| 2024 | EST MAT 4 (suppl.) | Ex. 3 — tracer avec les touches a, b, c, d | tracé | enchaînements de touches |
 | 2025 | EST MAT 1 | Ex. 6 Q3 — patron de la pyramide | tracé | M, N, P, R, T |
 | 2025 | EST MAT 2 | Ex. 5 — triangle rectangle isocèle | tracé | figure 2 (prolongement) |
 | 2025 | EST MAT 3 | Ex. 5 Q4 — patron du moule pyramidal | tracé | L1 à L5 |
@@ -46,7 +49,9 @@ Le déploiement sur GitHub Pages est automatique à chaque push sur `main`
 | 2026 | BAC+3 (26-0915) | Ex. 4 C — hexagone de la médaille | tracé | correction du script |
 
 Sujets dépouillés sans exercice Scratch : 2026 EST MAT 3, BAC+3 26-0914 et
-26-0916. Le sujet EST MAT 2 de 2022 n'était pas dans le corpus fourni.
+26-0916, exemples de sujets oraux BAC+3 n° 1 et n° 2. EST MAT 4 désigne le
+sujet supplémentaire de chaque session. Le sujet EST MAT 2 de 2022 n'était pas
+dans le corpus fourni.
 
 ## Architecture
 
@@ -95,7 +100,8 @@ ramenées dans ]−180 ; 180], `répéter` arrondi, texte non numérique convert
 1. Créer `src/exercises/<session>-<sujet>.js` (modèle : un fichier existant) :
    énoncé, `programmes`, `questions` avec `correction` et, si la question se
    prête à une construction, un `atelier` (`depart`, `solution`,
-   `verif: 'figure'` ou `{ type: 'dire', entrees: [...] }`, `figureEnonce`).
+   `verif: 'figure'`, `{ type: 'dire', entrees: [...] }` ou
+   `{ type: 'touches', solution: 'a a c', libre }`, `figureEnonce`).
 2. L'ajouter dans `src/exercises/index.js`.
 3. `npm test` vérifie automatiquement que chaque solution passe sa propre
    vérification, que chaque programme « à compléter » échoue tant qu'il ne
@@ -106,7 +112,7 @@ ramenées dans ]−180 ; 180], `répéter` arrondi, texte non numérique convert
 ```bash
 cd tools/enonces
 uv sync
-uv run extract-enonces --source chemin/vers/Annales_CRPE.zip
+uv run extract-enonces --source Annales_CRPE.zip --source crpe-v2.zip
 uv run ruff check . && uv run pytest
 ```
 

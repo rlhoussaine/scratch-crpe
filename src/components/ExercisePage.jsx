@@ -131,7 +131,7 @@ export default function ExercisePage({ exercise, progress, onVerified, previous,
                   Ouvrir dans l'atelier
                 </button>
               </figcaption>
-              <ScriptView program={program(p.code, blocks)} lignes={p.lignes} />
+              <ScriptView program={program(p.code, blocks)} lignes={p.lignes} etiquettes={p.etiquettes} />
             </figure>
           ))}
         </div>

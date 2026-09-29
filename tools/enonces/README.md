@@ -8,7 +8,7 @@ l'enregistre en WebP dans `public/enonces/` (affichée dans l'application via
 ```bash
 cd tools/enonces
 uv sync
-uv run extract-enonces --source ~/Téléchargements/Annales_CRPE.zip   # ou un dossier de PDF
+uv run extract-enonces --source Annales_CRPE.zip --source crpe-v2.zip   # ZIP ou dossiers, répétables
 uv run extract-enonces --source annales/ --list                      # identification seule
 uv run ruff check . && uv run ruff format --check . && uv run pytest
 ```
@@ -17,5 +17,6 @@ uv run ruff check . && uv run ruff format --check . && uv run pytest
   code d'impression des sujets BAC+3), pas par le nom des fichiers.
 - Les zones sont définies par **ancres textuelles** dans `extraits.toml`
   (`debut`, `fin`, `apres`), robustes aux variations de mise en page.
-- Les sujets scannés (2023) n'ont pas de couche texte et portent des
-  annotations manuscrites : ils sont volontairement ignorés.
+- Les documents sans couche texte (scans) ou qui ne sont pas des sujets de
+  mathématiques écrits sont ignorés ; si un sujet est présent dans plusieurs
+  sources, la dernière l'emporte.

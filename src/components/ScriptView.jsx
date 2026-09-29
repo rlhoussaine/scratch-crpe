@@ -85,18 +85,28 @@ function lineNumbers(script, lignes) {
   return numbers
 }
 
+/** Remplace les numéros par les repères du sujet (« A », « L1 »…) et masque les autres. */
+function withLabels(numbers, etiquettes) {
+  const labels = new Map()
+  for (const [node, n] of numbers) if (etiquettes[n]) labels.set(node, etiquettes[n])
+  return labels
+}
+
 /**
- * @param program  AST
- * @param lignes   numérotation des lignes : 'avec-chapeau' (le bloc « quand » est
- *                 la ligne 1), 'sans-chapeau', ou absent (pas de numéros)
+ * @param program     AST
+ * @param lignes      numérotation des lignes : 'avec-chapeau' (le bloc « quand » ou
+ *                    « définir » est la ligne 1), 'sans-chapeau', ou absent
+ * @param etiquettes  repères du sujet par numéro de ligne (avec chapeau), ex. { 4: 'A' }
  */
-export default function ScriptView({ program, lignes }) {
+export default function ScriptView({ program, lignes, etiquettes }) {
+  const mode = etiquettes ? 'avec-chapeau' : lignes
   return (
     <div className="sv">
       {program.scripts.map((script, i) => {
-        const numbers = lignes ? lineNumbers(script, lignes) : null
+        const numbered = mode ? lineNumbers(script, mode) : null
+        const numbers = numbered && etiquettes ? withLabels(numbered, etiquettes) : numbered
         return (
-          <div key={i} className={`sv-script ${lignes ? 'sv-numbered' : ''}`}>
+          <div key={i} className={`sv-script ${mode ? 'sv-numbered' : ''} ${etiquettes ? 'sv-labelled' : ''}`}>
             {script.hat && <Hat hat={script.hat} line={numbers?.get(script.hat)} />}
             <Stack list={script.body} numbers={numbers} />
           </div>

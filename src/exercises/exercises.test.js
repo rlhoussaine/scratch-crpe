@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest'
 import { collectHoles } from '../lang/ast.js'
 import { runToEnd } from '../engine/interpreter.js'
-import { exerciseBlocks, program, runOptions, verify } from '../engine/verify.js'
+import { exerciseBlocks, parseKeys, program, replayKeys, runOptions, verify, verifyKeys } from '../engine/verify.js'
 import { exercises, findExercise, sujets } from './index.js'
 
 const run = (code, opts) => runToEnd(program(code), opts)
@@ -33,6 +33,12 @@ describe.each(exercises.map((e) => [e.id, e]))('%s', (_id, ex) => {
     it(`question ${q.num} : atelier cohérent`, () => {
       const at = q.atelier
       const depart = program(at.depart)
+      if (at.verif?.type === 'touches') {
+        const drawn = replayKeys(depart, parseKeys(at.verif.solution)).segments
+        expect(verifyKeys(drawn, ex, at).ok).toBe(true)
+        expect(verifyKeys([], ex, at).ok).toBe(false)
+        return
+      }
       if (!at.solution) {
         const r = runToEnd(depart, runOptions(ex, at))
         if (collectHoles(depart).length === 0) expect(r.error).toBeNull()
@@ -111,6 +117,33 @@ describe('réponses des corrections confirmées par exécution', () => {
     for (const n of [-7, -1, 0, 3, 12]) {
       expect(run(code, { answers: [n] }).said).toEqual([`Le résultat est : ${8 * n}`])
     }
+  })
+})
+
+describe('2023 MAT4 et 2024 MAT4 (sujets supplémentaires)', () => {
+  const sol = (id, num) => findExercise(id).questions.find((q) => q.num === num).atelier
+
+  it('2023 MAT4 : 4 branches puis 6 branches, un carré au bout de chacune', () => {
+    expect(run(sol('2023-mat4-ex4', '1').depart).stage.segments).toHaveLength(4 * (2 + 4))
+    const r = run(sol('2023-mat4-ex4', '2.a').solution)
+    expect(r.stage.segments).toHaveLength(6 * (2 + 4))
+    expect([r.stage.x, r.stage.y]).toEqual([0, 0])
+  })
+
+  it('2024 MAT4 : c c c a a c c b b', () => {
+    const at = sol('2024-mat4-ex3', '2')
+    const stage = replayKeys(program(at.depart), parseKeys('c c c a a c c b b'))
+    expect([stage.x, stage.y]).toEqual([0, 100])
+    expect(verifyKeys(replayKeys(program(at.depart), parseKeys('c c c a a c c b')).segments, findExercise('2024-mat4-ex3'), at).ok).toBe(false)
+  })
+
+  it('2024 MAT4 : tout rectangle 80 × 60 est accepté, pas un carré', () => {
+    const ex = findExercise('2024-mat4-ex3')
+    const at = sol('2024-mat4-ex3', '3')
+    const check = (seq) => verifyKeys(replayKeys(program(at.depart), parseKeys(seq)).segments, ex, at).ok
+    expect(check('b b b b d d d a a a a c c c')).toBe(true)
+    expect(check('c c c c a a a d d d d b b b')).toBe(true) // longueur verticale
+    expect(check('a a a c c c b b b d d d')).toBe(false)
   })
 })
 

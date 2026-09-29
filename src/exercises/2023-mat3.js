@@ -27,6 +27,7 @@ export default {
   titre: 'Guirlande et étoile à cinq branches',
   theme: 'trace',
   notions: ['quadrilatères', 'carré', 'pentagone', 'étoile', 'angles'],
+  image: 'enonces/2023-mat3-ex3.webp',
   enonce: `Un enseignant de CM2 souhaite créer avec ses élèves des décorations pour la salle de classe.
 
 Pour la guirlande (question 1), le lutin se trouve au départ en x = −40, y = −24, orienté à 45 (informations visibles dans le panneau du lutin sur la capture de l'énoncé).`,

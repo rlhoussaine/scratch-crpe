@@ -12,7 +12,8 @@ export function normalizeDirection(d) {
   return r === -180 ? 180 : r
 }
 
-const clean = (v) => (Math.abs(v - Math.round(v)) < 1e-9 ? Math.round(v) : v)
+// arrondit le bruit flottant et évite « -0 »
+const clean = (v) => (Math.abs(v - Math.round(v)) < 1e-9 ? Math.round(v) + 0 : v)
 
 export class Stage {
   constructor(initial = {}) {

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toBlocklyState } from '../blockly/convert.js'
 import { execute, runToEnd, ScratchError, triggersOf } from '../engine/interpreter.js'
 import { Stage as StageModel } from '../engine/stage.js'
-import { exerciseBlocks, program, runOptions, verify } from '../engine/verify.js'
+import { exerciseBlocks, parseKeys, program, runOptions, verify, verifyKeys } from '../engine/verify.js'
 import { collectHoles } from '../lang/ast.js'
 import { formatProgram } from '../lang/format.js'
 import { definedBlocks } from '../lang/parser.js'
@@ -24,6 +24,10 @@ const ZOOMS = [
   { id: 4, label: 'Zoom ×4' },
 ]
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+
+/** Touche du clavier → nom de touche Scratch. */
+const KEY_NAMES = { ArrowUp: 'flèche haut', ArrowDown: 'flèche bas', ArrowLeft: 'flèche gauche', ArrowRight: 'flèche droite', ' ': 'espace' }
+const scratchKey = (e) => KEY_NAMES[e.key] ?? (e.key.length === 1 ? e.key.toLowerCase() : null)
 
 /** Code d'un programme de l'énoncé, complété des blocs personnalisés qu'il appelle. */
 export function loadableCode(exercise, programme) {
@@ -73,6 +77,9 @@ export default function Workshop({ exercise, task, onVerified, verified }) {
   const [message, setMessage] = useState(null)
   const [preview, setPreview] = useState({ segments: [], triggers: [{ kind: 'drapeau' }], holes: [] })
   const [showGhost, setShowGhost] = useState(false)
+  const [keysPressed, setKeysPressed] = useState([])
+  const keyChain = useRef(Promise.resolve())
+  const keysMode = atelier.verif?.type === 'touches'
 
   const stepModeRef = useRef(stepMode)
   stepModeRef.current = stepMode
@@ -87,6 +94,7 @@ export default function Workshop({ exercise, task, onVerified, verified }) {
   const resetStage = useCallback(() => {
     stageRef.current = new StageModel(opts.initial)
     setSnapshot(stageRef.current.snapshot())
+    setKeysPressed([])
   }, [opts])
 
   // changement de tâche : on recharge le travail sauvegardé ou le programme de départ
@@ -115,8 +123,10 @@ export default function Workshop({ exercise, task, onVerified, verified }) {
     if (formatProgram(prog) === departText) storage.remove(storageKey)
     else storage.set(storageKey, editor.getState())
     const triggers = triggersOf(prog)
-    const trial = runToEnd(prog, { ...opts, trigger: triggers[0] })
-    setPreview({ segments: trial.stage.segments, triggers: triggers.length ? triggers : [{ kind: 'drapeau' }], holes: collectHoles(prog) })
+    // cadrage : sur le tracé du drapeau ; sans drapeau (touches), la scène entière
+    const hasFlag = triggers.some((t) => t.kind === 'drapeau')
+    const segments = hasFlag ? runToEnd(prog, opts).stage.segments : []
+    setPreview({ segments, triggers: triggers.length ? triggers : [{ kind: 'drapeau' }], holes: collectHoles(prog) })
   }, [opts, storageKey, departText])
 
   const render = () => setSnapshot(stageRef.current.snapshot())
@@ -138,8 +148,11 @@ export default function Workshop({ exercise, task, onVerified, verified }) {
     editor.clearErrors()
     setMessage(null)
     const prog = editor.getProgram()
-    const stage = new StageModel(opts.initial)
+    // le drapeau repart d'une scène neuve ; une touche continue le tracé (comme dans Scratch)
+    const stage = trigger.kind === 'touche' ? stageRef.current : new StageModel(opts.initial)
     stageRef.current = stage
+    if (trigger.kind === 'touche') setKeysPressed((k) => [...k, trigger.key])
+    else setKeysPressed([])
     const gen = execute(prog, stage, trigger)
     const token = {}
     runToken.current = token
@@ -201,10 +214,25 @@ export default function Workshop({ exercise, task, onVerified, verified }) {
     }
   }, [opts, stop])
 
+  /** Appui sur une touche : les appuis rapides sont mis en file pour ne rien perdre. */
+  const pressKey = useCallback((key) => {
+    keyChain.current = keyChain.current.then(() => start({ kind: 'touche', key }))
+    return keyChain.current
+  }, [start])
+
+  const onStageKey = (e) => {
+    const key = scratchKey(e)
+    if (!key || !preview.triggers.some((t) => t.kind === 'touche' && t.key === key)) return
+    e.preventDefault()
+    pressKey(key)
+  }
+
   const onVerify = () => {
     const editor = editorRef.current
     editor.clearErrors()
-    const result = verify(editor.getProgram(), exercise, atelier)
+    const result = keysMode
+      ? verifyKeys(stageRef.current.segments, exercise, atelier)
+      : verify(editor.getProgram(), exercise, atelier)
     setMessage({ ok: result.ok, text: result.message })
     if (result.error?.node) editor.showError(result.error.node.id, result.error.message)
     if (result.ok) onVerified?.(task.key)
@@ -217,6 +245,13 @@ export default function Workshop({ exercise, task, onVerified, verified }) {
     resetStage()
     setMessage(null)
     load(stateFromCode(exercise, task.code))
+  }
+
+  const onReplayKeys = async () => {
+    stop()
+    resetStage()
+    setMessage({ ok: true, text: `Solution : ${atelier.verif.solution}` })
+    for (const key of parseKeys(atelier.verif.solution)) await pressKey(key)
   }
 
   const onSolution = () => {
@@ -274,7 +309,7 @@ export default function Workshop({ exercise, task, onVerified, verified }) {
                 key={t.kind + (t.key ?? '')}
                 type="button"
                 className={`btn ${t.kind === 'drapeau' ? 'btn-flag' : 'btn-key'}`}
-                onClick={() => start(t)}
+                onClick={() => (t.kind === 'touche' ? pressKey(t.key) : start(t))}
                 title={t.kind === 'drapeau' ? 'Lancer le programme (drapeau vert)' : `Simuler l'appui sur la touche ${t.key}`}
               >
                 {t.kind === 'drapeau' ? '🏁 Lancer' : `⌨ ${t.key}`}
@@ -290,6 +325,7 @@ export default function Workshop({ exercise, task, onVerified, verified }) {
             </label>
           </div>
 
+          <div className="stage-focus" tabIndex={0} onKeyDown={onStageKey} aria-label="Scène : clique ici puis utilise le clavier">
           <Stage snapshot={snapshot} decor={exercise.decor ?? []} ghost={ghost} fitSegments={preview.segments} zoom={zoom}>
             {ask && (
               <form
@@ -304,6 +340,13 @@ export default function Workshop({ exercise, task, onVerified, verified }) {
               </form>
             )}
           </Stage>
+          </div>
+          {preview.triggers.some((t) => t.kind === 'touche') && (
+            <div className="keys-bar">
+              <span>Touches pressées : {keysPressed.length ? <b>{keysPressed.join(' ')}</b> : <i>aucune (clique sur la scène puis utilise le clavier)</i>}</span>
+              <button type="button" className="btn btn-small btn-ghost" onClick={() => { stop(); resetStage() }}>Effacer la scène</button>
+            </div>
+          )}
 
           <div className="stage-info">
             <span>x : <b>{Math.round(snapshot.x * 100) / 100}</b></span>
@@ -336,6 +379,12 @@ export default function Workshop({ exercise, task, onVerified, verified }) {
       </div>
 
       <footer className="workshop-foot">
+        {keysMode && (
+          <>
+            <button type="button" className="btn btn-primary" onClick={onVerify}>✔ Vérifier mon tracé</button>
+            <button type="button" className="btn btn-ghost" onClick={onReplayKeys}>Voir la solution</button>
+          </>
+        )}
         {atelier.solution && (
           <>
             <button type="button" className="btn btn-primary" onClick={onVerify}>✔ Vérifier ma construction</button>

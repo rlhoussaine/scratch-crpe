@@ -21,6 +21,7 @@ export default {
   titre: 'Deux programmes de calcul',
   theme: 'calcul',
   notions: ['programme de calcul', 'variable', 'équation produit', 'tableur'],
+  image: 'enonces/2023-mat2-ex3.webp',
   enonce: `Voici deux programmes de calcul.
 
 **Programme B** (en langage naturel) :

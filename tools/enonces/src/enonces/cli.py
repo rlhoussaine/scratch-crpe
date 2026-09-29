@@ -28,7 +28,13 @@ def load_config(path: Path) -> list[Extrait]:
 def main(argv: list[str] | None = None) -> int:
     """Produit les images WebP des extraits d'énoncés."""
     parser = argparse.ArgumentParser(description=main.__doc__)
-    parser.add_argument("--source", type=Path, required=True, help="archive ZIP ou dossier de PDF")
+    parser.add_argument(
+        "--source",
+        type=Path,
+        required=True,
+        action="append",
+        help="archive ZIP ou dossier de PDF (répétable)",
+    )
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--dpi", type=int, default=110)
@@ -37,7 +43,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 
-    index = index_sujets(args.source)
+    index = {}
+    for source in args.source:
+        index.update(index_sujets(source))
     if args.list:
         for sujet in sorted(index, key=lambda s: (s.session, s.sujet)):
             print(f"{sujet.session}  {sujet.sujet}")
