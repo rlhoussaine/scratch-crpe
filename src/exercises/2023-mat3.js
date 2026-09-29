@@ -32,7 +32,7 @@ export default {
 Pour la guirlande (question 1), le lutin se trouve au départ en x = −40, y = −24, orienté à 45 (informations visibles dans le panneau du lutin sur la capture de l'énoncé).`,
   programmes: [
     { id: 'guirlande', titre: 'Script de la guirlande (question 1)', code: GUIRLANDE, initial: { x: -40, y: -24, direction: 45 } },
-    { id: 'etoile', titre: 'Script de l\'étoile (question 2.c)', code: etoile('[L7]', '[L9]') },
+    { id: 'etoile', titre: 'Script de l\'étoile (question 2.c)', code: etoile('[L7]', '[L9]'), lignes: 'avec-chapeau' },
   ],
   questions: [
     {

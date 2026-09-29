@@ -18,9 +18,8 @@ export default {
   notions: ['boucle', 'stylo', 'polygone régulier', 'rotation'],
   echelle: '1 mm pour 1 pixel',
   image: 'enonces/2022-mat3-ex4.webp',
-  zoom: 4,
   enonce: 'Voici un programme écrit avec le logiciel Scratch (les lignes sont numérotées de 1 à 10).',
-  programmes: [{ id: 'p', titre: 'Programme', code: programme(4, 90) }],
+  programmes: [{ id: 'p', titre: 'Programme (lignes 1 à 10)', code: programme(4, 90), lignes: 'avec-chapeau' }],
   questions: [
     {
       num: '1',
@@ -29,7 +28,7 @@ export default {
 
 On obtient **4 tirets de 1 cm** disposés sur les côtés d'un carré de 2 cm de côté : un tiret au début de chaque côté.`,
       atelier: {
-        consigne: 'Lance le programme de l\'énoncé (zoom ×4 conseillé : les tirets ne mesurent que 10 pixels).',
+        consigne: 'Lance le programme de l\'énoncé (la vue s\'ajuste automatiquement : les tirets ne mesurent que 10 pixels).',
         depart: programme(4, 90),
       },
     },

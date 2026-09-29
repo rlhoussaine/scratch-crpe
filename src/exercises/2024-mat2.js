@@ -19,7 +19,7 @@ export default {
 - Prendre le carré du nombre de départ
 - Ajouter le triple du nombre de départ
 - Soustraire 4 au résultat`,
-  programmes: [{ id: 'p', titre: 'Script (lignes 1 à 6)', code: script('[ ] + [ ] * [ ]', '[ ] - [ ]') }],
+  programmes: [{ id: 'p', titre: 'Script (lignes 1 à 6)', code: script('[ ] + [ ] * [ ]', '[ ] - [ ]'), lignes: 'avec-chapeau' }],
   questions: [
     {
       num: '1',

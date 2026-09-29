@@ -29,7 +29,7 @@ export default {
   image: 'enonces/2026-mat2-ex4.webp',
   enonce: 'Voici un programme réalisé sur le logiciel Scratch à l\'aide du bloc et du script ci-dessous. On rappelle que la commande « s\'orienter à 90° » permet de s\'orienter vers la droite.',
   programmes: [
-    { id: 'script', titre: 'Script', code: script('avancer de 30 pas') },
+    { id: 'script', titre: 'Script', code: script('avancer de 30 pas'), lignes: 'sans-chapeau' },
     { id: 'bloc', titre: 'Bloc « Motif »', code: MOTIF },
   ],
   figures: [

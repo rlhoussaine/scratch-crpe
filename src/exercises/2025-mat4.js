@@ -68,7 +68,6 @@ export default {
   notions: ['débogage', 'quadrillage', 'rotation', 'bloc personnalisé'],
   echelle: '1 cm pour 10 pixels',
   image: 'enonces/2025-mat4-ex3.webp',
-  zoom: 4,
   enonce: `Une enseignante a proposé à trois élèves de la classe, Apolline, Kylian et Sakhina, de tracer un motif (une colonne de 3 carreaux avec un carreau accolé à gauche de celui du milieu) à l'aide du logiciel Scratch. Le quadrillage est constitué de carrés de 10 pixels de côté ; le point de départ est le coin inférieur gauche de la colonne.
 
 Elle a donné aux trois élèves un script commun à intégrer dans leur programme. On rappelle que « s'orienter à 90 » signifie « s'orienter vers la droite ». Chaque élève a produit un script définissant le bloc « Motif ».`,
@@ -86,7 +85,7 @@ Elle a donné aux trois élèves un script commun à intégrer dans leur program
       correction: `Depuis le point de départ : 1 cm vers la droite, 3 cm vers le haut, 2 cm vers la gauche, 1 cm vers le bas, 1 cm vers la droite, puis 2 cm vers le bas pour revenir au départ.
 
 On obtient une colonne de 3 carreaux avec un carreau accolé à gauche **du carreau du haut** (et non du milieu) : une forme de « Γ ».`,
-      atelier: { consigne: 'Script commun + bloc d\'Apolline : lance-le (zoom ×4 conseillé).', depart: `${APOLLINE}\n\n${COMMUN}` },
+      atelier: { consigne: 'Script commun + bloc d\'Apolline : lance-le.', depart: `${APOLLINE}\n\n${COMMUN}` },
     },
     {
       num: '2',
