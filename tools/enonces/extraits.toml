@@ -1,0 +1,98 @@
+# Extraits d'énoncés affichés dans l'application (public/enonces/<id>.webp).
+# Chaque zone commence à l'ancre `debut` (cherchée après `apres` si renseigné)
+# et se termine juste avant l'ancre `fin` (sinon en bas de la page de début).
+# Les identifiants correspondent au champ `image` des exercices (src/exercises).
+
+[[extrait]]
+id = "2022-mat1-ex4"
+session = 2022
+sujet = "EST MAT 1"
+debut = "EXERCICE 4"
+fin = "EXERCICE 5"
+
+[[extrait]]
+id = "2022-mat3-ex4"
+session = 2022
+sujet = "EST MAT 3"
+debut = "EXERCICE 4"
+fin = "Deuxième épreuve écrite du CRPE"
+
+[[extrait]]
+id = "2024-mat1-ex5"
+session = 2024
+sujet = "EST MAT 1"
+apres = "EXERCICE 5"
+debut = "Partie B"
+fin = "Information aux candidats"
+
+[[extrait]]
+id = "2024-mat2-ex3"
+session = 2024
+sujet = "EST MAT 2"
+debut = "EXERCICE 3"
+fin = "EXERCICE 4"
+
+[[extrait]]
+id = "2024-mat3-ex4"
+session = 2024
+sujet = "EST MAT 3"
+debut = "EXERCICE 4"
+fin = "EXERCICE 5"
+
+[[extrait]]
+id = "2025-mat1-ex6"
+session = 2025
+sujet = "EST MAT 1"
+debut = "EXERCICE 6"
+fin = "Information aux candidats"
+
+[[extrait]]
+id = "2025-mat2-ex5"
+session = 2025
+sujet = "EST MAT 2"
+debut = "EXERCICE 5"
+fin = "Information aux candidats"
+
+[[extrait]]
+id = "2025-mat3-ex5"
+session = 2025
+sujet = "EST MAT 3"
+debut = "EXERCICE 5"
+fin = "Pour les bougies fabriquées"
+
+[[extrait]]
+id = "2025-mat4-ex3"
+session = 2025
+sujet = "EST MAT 4"
+debut = "EXERCICE 3"
+fin = "EXERCICE 4"
+
+[[extrait]]
+id = "2026-mat1-ex5"
+session = 2026
+sujet = "EST MAT 1"
+debut = "EXERCICE 5"
+fin = "Information aux candidats"
+
+[[extrait]]
+id = "2026-mat2-ex4"
+session = 2026
+sujet = "EST MAT 2"
+debut = "EXERCICE 4"
+fin = "EXERCICE 5"
+
+[[extrait]]
+id = "2026-mat4-ex2"
+session = 2026
+sujet = "EST MAT 4"
+apres = "EXERCICE 2"
+debut = "On considère le script"
+fin = "EXERCICE 3"
+
+[[extrait]]
+id = "2026-bac3-ex4"
+session = 2026
+sujet = "BAC+3 · 1re épreuve (26-0915)"
+apres = "EXERCICE 4"
+debut = "Partie C"
+fin = "EXERCICE 5"

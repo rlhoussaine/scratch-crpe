@@ -4,6 +4,7 @@ import { execute, runToEnd, ScratchError, triggersOf } from '../engine/interpret
 import { Stage as StageModel } from '../engine/stage.js'
 import { exerciseBlocks, program, runOptions, verify } from '../engine/verify.js'
 import { collectHoles } from '../lang/ast.js'
+import { formatProgram } from '../lang/format.js'
 import { definedBlocks } from '../lang/parser.js'
 import { storage } from '../storage.js'
 import BlocklyEditor from './BlocklyEditor.jsx'
@@ -33,6 +34,13 @@ export function loadableCode(exercise, programme) {
   return [...extra.map((p) => p.code), programme.code].join('\n\n')
 }
 
+/** Empreinte courte d'un texte (invalide les sauvegardes si le départ change). */
+function fingerprint(text) {
+  let h = 5381
+  for (let i = 0; i < text.length; i++) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0
+  return h.toString(36)
+}
+
 function stateFromCode(exercise, code) {
   return toBlocklyState(program(code, exerciseBlocks(exercise)))
 }
@@ -50,7 +58,8 @@ export default function Workshop({ exercise, task, onVerified, verified }) {
 
   const atelier = useMemo(() => task.atelier ?? {}, [task])
   const opts = useMemo(() => runOptions(exercise, atelier), [exercise, atelier])
-  const storageKey = `atelier:${task.key}`
+  const storageKey = `atelier:${task.key}:${fingerprint(task.code)}`
+  const departText = useMemo(() => formatProgram(program(task.code, exerciseBlocks(exercise))), [task.code, exercise])
 
   const [loadKey, setLoadKey] = useState(0)
   const [initialState, setInitialState] = useState(null)
@@ -101,12 +110,14 @@ export default function Workshop({ exercise, task, onVerified, verified }) {
   const onEditorChange = useCallback(() => {
     const editor = editorRef.current
     if (!editor) return
-    storage.set(storageKey, editor.getState())
     const prog = editor.getProgram()
+    // on ne conserve que les programmes réellement modifiés
+    if (formatProgram(prog) === departText) storage.remove(storageKey)
+    else storage.set(storageKey, editor.getState())
     const triggers = triggersOf(prog)
     const trial = runToEnd(prog, { ...opts, trigger: triggers[0] })
     setPreview({ segments: trial.stage.segments, triggers: triggers.length ? triggers : [{ kind: 'drapeau' }], holes: collectHoles(prog) })
-  }, [opts, storageKey])
+  }, [opts, storageKey, departText])
 
   const render = () => setSnapshot(stageRef.current.snapshot())
 

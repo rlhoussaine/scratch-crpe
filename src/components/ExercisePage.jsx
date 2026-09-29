@@ -9,7 +9,7 @@ import Workshop, { loadableCode } from './Workshop.jsx'
 function questionTask(exercise, q) {
   return {
     key: questionKey(exercise, q),
-    titre: `Question ${q.num}`,
+    titre: q.bonus ? 'Prolongement' : `Question ${q.num}`,
     consigne: q.atelier.consigne,
     code: q.atelier.depart,
     atelier: q.atelier,
