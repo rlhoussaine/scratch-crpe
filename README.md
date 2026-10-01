@@ -1,111 +1,122 @@
-# scratch-crpe
+# Scratch au CRPE — les annales en action
 
-Réplique de Scratch pour s'entraîner aux exercices de programmation des annales du CRPE (Concours de Recrutement de Professeurs des Écoles).
+Application web qui rassemble **tous les exercices Scratch des sujets de
+mathématiques du CRPE (2022 → 2026)**, transcrits fidèlement depuis les sujets
+officiels, avec pour chacun :
 
-## Démo
+- l'**énoncé** et l'**extrait du sujet original** ;
+- les **programmes** affichés comme dans Scratch (numéros de ligne quand le
+  sujet y fait référence : 7, « Ligne A », L1…) et les figures proposées ;
+- un **atelier** par question : éditeur de blocs façon Scratch 3, scène animée,
+  exécution pas à pas, cases à compléter (A, B, M, L7…), programmes
+  déclenchés au clavier et **vérification automatique** de la construction
+  (tracé, résultats ou enchaînement de touches comparés à la solution) ;
+- une **correction** rédigée, dont les réponses chiffrées sont confirmées par
+  exécution dans les tests.
 
-[lien GitHub Pages]
-
-## Installation
+## Démarrage
 
 ```bash
-git clone https://github.com/RLhoussaine-tls/scratch-crpe
-cd scratch-crpe
 npm install
-npm run dev
+npm run dev        # http://localhost:5173/scratch-crpe/
+npm run check      # lint + tests + build
 ```
 
-## Build et déploiement
-
-```bash
-npm run build
-npm run deploy  # déploie sur GitHub Pages via gh-pages
-```
-
-## Structure du projet
-
-```
-src/
-├── engine/
-│   └── TurtleEngine.js       # Moteur de dessin tortue (Canvas HTML5, coordonnées Scratch)
-├── utils/
-│   ├── blockRunner.js         # Exécuteur de blocs Scratch (async, animé)
-│   └── colors.js              # Palette couleurs Scratch 3.0 par catégorie
-├── components/
-│   ├── App.jsx                # Composant principal
-│   ├── AskModal.jsx           # Modal interactive pour le bloc demander
-│   ├── Block.jsx              # Rendu visuel d'un bloc Scratch
-│   ├── BlockSequence.jsx      # Séquence de blocs empilés
-│   ├── ExerciseList.jsx       # Liste des exercices par année
-│   ├── ExercisePanel.jsx      # Détail d'un exercice (description, question, réponse)
-│   ├── Toolbar.jsx            # Boutons exécuter/stop/reset + slider vitesse
-│   ├── TurtleCanvas.jsx       # Canvas de rendu avec grille et flèche GPS (lutin)
-│   └── VariablePanel.jsx      # Affichage des variables pour les exercices de calcul
-└── exercises/
-    ├── index.js               # Export centralisé
-    ├── crpe2022.js            # Exercices CRPE 2022
-    ├── crpe2023.js            # Exercices CRPE 2023
-    ├── crpe2024.js            # Exercices CRPE 2024
-    └── crpe2025.js            # Exercices CRPE 2025
-```
+Le déploiement sur GitHub Pages est automatique à chaque push sur `main`
+(`.github/workflows/deploy.yml`).
 
 ## Exercices couverts
 
-18 exercices issus des annales officielles CRPE 2022–2025.
+| Session | Sujet | Exercice | Thème | Construction vérifiée |
+|---|---|---|---|---|
+| 2022 | EST MAT 1 | Ex. 4 — bloc « motif » et rosace de losanges | tracé | A et N, moulinet |
+| 2022 | EST MAT 3 | Ex. 4 — tirets et transformations | tracé | 8 tirets, octogone |
+| 2023 | EST MAT 1 | Ex. 3 — triangles de tailles différentes | tracé | hexagones |
+| 2023 | EST MAT 2 | Ex. 3 — deux programmes de calcul | calcul | programme B (prolongement) |
+| 2023 | EST MAT 3 | Ex. 3 — guirlande et étoile à cinq branches | tracé | lignes 7 et 9, périmètre double |
+| 2023 | EST MAT 4 (suppl.) | Ex. 4 — script principal et bloc « Carré » | tracé | lignes A, B et C |
+| 2024 | EST MAT 1 | Ex. 5 B — figure sur un géoplan | tracé | A, B, C |
+| 2024 | EST MAT 2 | Ex. 3 — programme de calcul à compléter | calcul | lignes 4 et 5 |
+| 2024 | EST MAT 3 | Ex. 4 — figure de base : carré → triangle | tracé | bloc modifié |
+| 2024 | EST MAT 4 (suppl.) | Ex. 3 — tracer avec les touches a, b, c, d | tracé | enchaînements de touches |
+| 2025 | EST MAT 1 | Ex. 6 Q3 — patron de la pyramide | tracé | M, N, P, R, T |
+| 2025 | EST MAT 2 | Ex. 5 — triangle rectangle isocèle | tracé | figure 2 (prolongement) |
+| 2025 | EST MAT 3 | Ex. 5 Q4 — patron du moule pyramidal | tracé | L1 à L5 |
+| 2025 | EST MAT 4 | Ex. 3 — qui a le bon script ? | tracé | bloc « Motif » |
+| 2026 | EST MAT 1 | Ex. 5 — parallélogramme et art urbain | tracé | ordre des étiquettes |
+| 2026 | EST MAT 2 | Ex. 4 — du triangle à l'hexagone | tracé | ligne 8 |
+| 2026 | EST MAT 4 | Ex. 2 aff. 3 — toujours un multiple de 8 ? | calcul | — |
+| 2026 | BAC+3 (26-0915) | Ex. 4 C — hexagone de la médaille | tracé | correction du script |
 
-| Année | Exercice | Type |
-|-------|----------|------|
-| 2022 | Polygone régulier avec variable C | Géométrie |
-| 2022 | Programme d'Adam | Calcul |
-| 2022 | Tirets et transformations | Géométrie |
-| 2022 | Patron de cube — Bloc carré | Géométrie |
-| 2022 | Patron de cube — Algorithme en T | Quiz |
-| 2023 | Triangles emboîtés | Géométrie |
-| 2023 | Carré — Qui a raison ? | Géométrie |
-| 2023 | Étoile à 5 branches | Géométrie |
-| 2023 | Script principal + Bloc Carré — transformation | Géométrie |
-| 2023 | Programmes de calcul A et B | Calcul |
-| 2024 | Géoplan Scratch | Géométrie |
-| 2024 | Programme de calcul x²+3x−4 | Calcul |
-| 2024 | Figure de base — Carré puis triangle | Géométrie |
-| 2024 | Segments directionnels — Touches a, b, c, d | Géométrie |
-| 2025 | Bloc triangle + patron pyramide carrée | Géométrie |
-| 2025 | Programme incomplet — Trouver M, N, P, R, T | Quiz |
-| 2025 | Triangle rectangle isocèle | Géométrie |
+Sujets dépouillés sans exercice Scratch : 2026 EST MAT 3, BAC+3 26-0914 et
+26-0916, exemples de sujets oraux BAC+3 n° 1 et n° 2. EST MAT 4 désigne le
+sujet supplémentaire de chaque session. Le sujet EST MAT 2 de 2022 n'était pas
+dans le corpus fourni.
+
+## Architecture
+
+```
+src/
+├── lang/          langage « Scratch texte » français : AST, analyseur, formateur
+├── engine/        scène (état du lutin), interpréteur, comparaison de tracés, vérification
+├── blockly/       blocs Scratch-FR pour Blockly, boîte à outils, conversion AST ⇄ Blockly
+├── components/    interface React (accueil, page d'exercice, atelier, scène, rendu des scripts)
+├── exercises/     un fichier par sujet + catalogue (index.js)
+└── styles/
+tools/enonces/     outil Python (uv, ruff) d'extraction des extraits d'énoncés
+public/enonces/    extraits générés (WebP)
+```
+
+### Le langage « Scratch texte »
+
+Les programmes des annales sont écrits dans un texte qui se lit comme les
+blocs, puis convertis en blocs Blockly pour l'atelier :
+
+```text
+définir motif
+répéter 2 fois
+  avancer de C pas
+  tourner ↺ de 45 degrés
+
+quand le drapeau est cliqué
+mettre C à 30
+# [N] et [A] : cases à compléter
+répéter [N] fois
+  motif
+  tourner ↺ de [A] degrés
+  ajouter 30 à C
+```
+
+Une ligne = un bloc ; l'indentation délimite le contenu des « répéter » ; une
+ligne vide sépare deux piles de blocs. Expressions : `+ - * /`, parenthèses,
+`racine(x)`, `regrouper(a, b)`, `réponse`, `"texte"`, `[X]` / `[ ]` (trous).
+
+L'interpréteur reproduit le comportement de Scratch : distances non arrondies
+(`a * racine(2)`), `aller à` qui trace quand le stylo est posé, directions
+ramenées dans ]−180 ; 180], `répéter` arrondi, texte non numérique converti en 0.
+
+### Ajouter un exercice
+
+1. Créer `src/exercises/<session>-<sujet>.js` (modèle : un fichier existant) :
+   énoncé, `programmes`, `questions` avec `correction` et, si la question se
+   prête à une construction, un `atelier` (`depart`, `solution`,
+   `verif: 'figure'`, `{ type: 'dire', entrees: [...] }` ou
+   `{ type: 'touches', solution: 'a a c', libre }`, `figureEnonce`).
+2. L'ajouter dans `src/exercises/index.js`.
+3. `npm test` vérifie automatiquement que chaque solution passe sa propre
+   vérification, que chaque programme « à compléter » échoue tant qu'il ne
+   l'est pas, et que chaque programme survit à l'aller-retour texte → blocs.
+4. Pour l'extrait du sujet original, ajouter une entrée dans
+   `tools/enonces/extraits.toml` puis lancer l'outil :
+
+```bash
+cd tools/enonces
+uv sync
+uv run extract-enonces --source Annales_CRPE.zip --source crpe-v2.zip
+uv run ruff check . && uv run pytest
+```
 
 ## Technologies
 
-React 18, Vite 6, CSS vanilla, Canvas HTML5
-
-## Comment ajouter un exercice
-
-Chaque exercice est un objet JavaScript avec la structure suivante :
-
-```js
-{
-  id: 'YYYY-N',              // Identifiant unique
-  year: 2025,                // Année du CRPE
-  title: 'Titre',            // Titre court
-  type: 'quiz' | 'calcul',  // Optionnel. 'quiz' = lecture seule, 'calcul' = affiche variables
-  description: '...',        // Contexte de l'exercice
-  question: '...',           // Question posée
-  blocks: [                  // Blocs Scratch à exécuter
-    { type: 'avancer', args: [100], category: 'motion' },
-    { type: 'repeter', args: [4], category: 'control', body: [...] },
-  ],
-  subExercises: [],          // Optionnel : sous-questions avec leurs propres blocs
-  hints: ['...'],            // Indices progressifs
-  answer: '...',             // Réponse complète
-}
-```
-
-Types de blocs supportés (tous en camelCase) : `avancer`, `reculer`, `tournerDroite`, `tournerGauche`, `allerA`, `orienter`, `styloPoser`, `styloRelever`, `setCouleur`, `setEpaisseur`, `effacer`, `repeter`, `repeterJusqua`, `si`, `siSinon`, `mettreVariable`, `ajouterVariable`, `mettreVariableOp`, `mettreVariableComp`, `ajouterX`, `ajouterY`, `definirBloc`, `appelerBloc`, `demander`, `dire`.
-
-Les valeurs d'arguments peuvent être :
-- Un nombre : `100`
-- Une référence de variable : `{ type: 'variable', name: 'x' }`
-- Une expression : `{ type: 'op', op: '*', left: ..., right: ... }`
-
-## Licence
-
-MIT
+React 18, Vite 6, Blockly 13 (rendu « zelos »), Canvas 2D, Vitest, ESLint 9 ;
+Python 3.11+, uv, ruff, PyMuPDF et Pillow pour l'outillage.

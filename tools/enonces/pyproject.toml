@@ -1,0 +1,37 @@
+[project]
+name = "enonces"
+version = "1.0.0"
+description = "Extraction des extraits d'énoncés (exercices Scratch) depuis les PDF officiels du CRPE."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pymupdf>=1.24",
+    "pillow>=10.0",
+]
+
+[project.scripts]
+extract-enonces = "enonces.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "RUF", "PTH", "D"]
+ignore = ["D100", "D104", "D203", "D213", "D401", "RUF001", "RUF002", "RUF003"]  # D401 : docstrings en français
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

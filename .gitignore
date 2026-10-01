@@ -7,3 +7,9 @@ dist/
 *.log
 npm-debug.log*
 .vite/
+
+# outil Python (uv)
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
