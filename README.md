@@ -36,6 +36,7 @@ Le déploiement sur GitHub Pages est automatique à chaque push sur `main`
 | Session | Sujet | Exercice | Thème | Construction vérifiée |
 |---|---|---|---|---|
 | 2022 | EST MAT 1 | Ex. 4 — bloc « motif » et rosace de losanges | tracé | A et N, moulinet |
+| 2022 | EST MAT 2 | Ex. 4 — programmes d'Adam et de Pauline | calcul | programme de Pauline (prolongement) |
 | 2022 | EST MAT 3 | Ex. 4 — tirets et transformations | tracé | 8 tirets, octogone |
 | 2023 | EST MAT 1 | Ex. 3 — triangles de tailles différentes | tracé | hexagones |
 | 2023 | EST MAT 2 | Ex. 3 — deux programmes de calcul | calcul | programme B (prolongement) |
@@ -56,8 +57,7 @@ Le déploiement sur GitHub Pages est automatique à chaque push sur `main`
 
 Sujets dépouillés sans exercice Scratch : 2026 EST MAT 3, BAC+3 26-0914 et
 26-0916, exemples de sujets oraux BAC+3 n° 1 et n° 2. EST MAT 4 désigne le
-sujet supplémentaire de chaque session. Le sujet EST MAT 2 de 2022 n'est pas
-encore dépouillé : contributions bienvenues.
+sujet supplémentaire de chaque session.
 
 ## Architecture
 

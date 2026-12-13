@@ -53,6 +53,18 @@ describe.each(exercises.map((e) => [e.id, e]))('%s', (_id, ex) => {
 describe('réponses des corrections confirmées par exécution', () => {
   const sol = (id, num) => findExercise(id).questions.find((q) => q.num === num).atelier
 
+  it('2022 MAT2 : programme d\'Adam (9, 3,12, zéros −1,5 et 2, égal à 2x² − x − 6)', () => {
+    const adam = findExercise('2022-mat2-ex4').programmes[0].code
+    const dit = (x) => run(adam, { answers: [x] }).stage.variables['résultat']
+    expect(dit(3)).toBe(9)
+    expect(dit(2.4)).toBeCloseTo(3.12, 12)
+    expect(run(adam, { answers: [-1.5] }).said.at(-1)).toBe('Le résultat du programme est0')
+    expect(dit(2)).toBe(0)
+    expect(dit(7 / 3)).toBeCloseTo(23 / 9, 12)
+    for (const x of [1, 2, 3, 4, 5]) expect(dit(x)).toBe(2 * x * x - x - 6)
+    expect(run(adam, { answers: [3] }).said.at(-1)).toBe('Le résultat du programme est9')
+  })
+
   it('2022 MAT1 : C vaut 150 à la fin', () => {
     const at = sol('2022-mat1-ex4', '3.b')
     expect(run(at.depart).stage.variables.C).toBe(150)

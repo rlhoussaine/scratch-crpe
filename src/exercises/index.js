@@ -1,4 +1,5 @@
 import ex2022mat1 from './2022-mat1.js'
+import ex2022mat2 from './2022-mat2.js'
 import ex2022mat3 from './2022-mat3.js'
 import ex2023mat1 from './2023-mat1.js'
 import ex2023mat2 from './2023-mat2.js'
@@ -25,7 +26,7 @@ export const ISSUES_URL = `${REPO_URL}/issues/new?template=erreur.yml`
 
 /** Exercices Scratch extraits des annales, par ordre chronologique. */
 export const exercises = [
-  ex2022mat1, ex2022mat3,
+  ex2022mat1, ex2022mat2, ex2022mat3,
   ex2023mat1, ex2023mat2, ex2023mat3, ex2023mat4,
   ex2024mat1, ex2024mat2, ex2024mat3, ex2024mat4,
   ex2025mat1, ex2025mat2, ex2025mat3, ex2025mat4,
@@ -39,6 +40,7 @@ export const exercises = [
  */
 export const sujets = [
   { session: 2022, sujet: 'EST MAT 1' },
+  { session: 2022, sujet: 'EST MAT 2' },
   { session: 2022, sujet: 'EST MAT 3' },
   { session: 2023, sujet: 'EST MAT 1' },
   { session: 2023, sujet: 'EST MAT 2' },

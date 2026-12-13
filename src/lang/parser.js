@@ -16,6 +16,9 @@
  *
  * Expressions : nombres, "textes", variables, réponse, + - * /, parenthèses,
  * racine(x), regrouper(a, b), [X] (trou nommé), [ ] (trou vide).
+ *
+ * Les noms de variables peuvent contenir des espaces (« nombre départ »,
+ * « valeur 1 ») dès lors qu'ils apparaissent dans un bloc « mettre … à … ».
  */
 
 export class ParseError extends Error {
@@ -29,12 +32,22 @@ export class ParseError extends Error {
 
 const IDENT = /^[\p{L}_][\p{L}\p{N}_']*/u
 
-function tokenize(src, line) {
+/** Nom de variable à plusieurs mots commençant en position i (le plus long d'abord). */
+function multiWordVariable(src, i, variables) {
+  for (const name of variables) {
+    if (src.startsWith(name, i) && !/[\p{L}\p{N}_']/u.test(src[i + name.length] ?? '')) return name
+  }
+  return null
+}
+
+function tokenize(src, line, variables = []) {
   const tokens = []
   let i = 0
   while (i < src.length) {
     const c = src[i]
     if (/\s/.test(c)) { i++; continue }
+    const multi = /[\p{L}_]/u.test(c) ? multiWordVariable(src, i, variables) : null
+    if (multi) { tokens.push({ k: 'id', v: multi }); i += multi.length; continue }
     const numMatch = /^\d+(\.\d+)?/.exec(src.slice(i))
     if (numMatch) { tokens.push({ k: 'num', v: Number(numMatch[0]) }); i += numMatch[0].length; continue }
     if (c === '"' || c === '«') {
@@ -64,9 +77,13 @@ function tokenize(src, line) {
   return tokens
 }
 
-/** Analyse une expression (précédence usuelle, comme les blocs imbriqués de Scratch). */
-export function parseExpr(src, line) {
-  const tokens = tokenize(src, line)
+/**
+ * Analyse une expression (précédence usuelle, comme les blocs imbriqués de Scratch).
+ * @param {string[]} variables  noms de variables contenant des espaces
+ */
+export function parseExpr(src, line, variables = []) {
+  const multi = variables.filter((v) => /\s/.test(v)).sort((a, b) => b.length - a.length)
+  const tokens = tokenize(src, line, multi)
   let pos = 0
   const peek = () => tokens[pos]
   const isSym = (v) => peek()?.k === 'sym' && peek().v === v
@@ -140,7 +157,9 @@ const HATS = [
   [/^définir (.+)$/i, (m) => ({ kind: 'definir', name: m[1].trim() })],
 ]
 
-const E = (s, line) => parseExpr(s, line)
+// noms de variables à plusieurs mots du programme en cours d'analyse
+let knownVariables = []
+const E = (s, line) => parseExpr(s, line, knownVariables)
 
 const STATEMENTS = [
   [/^avancer de (.+?)(?: pas)?$/i, (m, l) => ({ kind: 'avancer', args: [E(m[1], l)] })],
@@ -159,8 +178,8 @@ const STATEMENTS = [
   [/^relever le stylo$/i, () => ({ kind: 'stylo_relever', args: [] })],
   [/^mettre la taille du stylo à (.+)$/i, (m, l) => ({ kind: 'taille_stylo', args: [E(m[1], l)] })],
   [/^demander (.+) et attendre$/i, (m, l) => ({ kind: 'demander', args: [E(m[1], l)] })],
-  [/^mettre (\S+) à (.+)$/i, (m, l) => ({ kind: 'mettre_var', variable: m[1], args: [E(m[2], l)] })],
-  [/^ajouter (.+) à (\S+)$/i, (m, l) => ({ kind: 'ajouter_var', variable: m[2], args: [E(m[1], l)] })],
+  [/^mettre (.+?) à (.+)$/i, (m, l) => ({ kind: 'mettre_var', variable: m[1].trim(), args: [E(m[2], l)] })],
+  [/^ajouter (.+?) à (.+)$/i, (m, l) => ({ kind: 'ajouter_var', variable: m[2].trim(), args: [E(m[1], l)] })],
   [/^répéter (.+?) fois$/i, (m, l) => ({ kind: 'repeter', args: [E(m[1], l)], body: [] })],
 ]
 
@@ -184,10 +203,14 @@ export function definedBlocks(source) {
 export function parseProgram(source, { blocks = [] } = {}) {
   const lines = source.split('\n')
   const definitions = new Set(blocks)
+  const variables = new Set()
   for (const raw of lines) {
     const m = /^\s*définir (.+)$/i.exec(raw)
     if (m) definitions.add(m[1].trim())
+    const v = /^\s*mettre (.+?) à .+$/i.exec(raw)
+    if (v && !/^la taille du stylo$/i.test(v[1].trim())) variables.add(v[1].trim())
   }
+  knownVariables = [...variables]
 
   const scripts = []
   let current = null

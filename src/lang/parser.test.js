@@ -67,6 +67,17 @@ répéter [N] fois
     expect(parseProgram(formatProgram(p))).toEqual(p)
   })
 
+  it('accepte les noms de variables à plusieurs mots', () => {
+    const src = 'mettre nombre départ à réponse\nmettre valeur 1 à 2 * nombre départ\nmettre valeur 2 à valeur 1 + 3\najouter 1 à valeur 2'
+    const p = parseProgram(src)
+    const [a, b, c, d] = p.scripts[0].body
+    expect(a.variable).toBe('nombre départ')
+    expect(b.args[0]).toEqual({ t: 'op', op: '*', a: { t: 'num', v: 2 }, b: { t: 'var', name: 'nombre départ' } })
+    expect(c.args[0].a).toEqual({ t: 'var', name: 'valeur 1' })
+    expect(d.variable).toBe('valeur 2')
+    expect(parseProgram(formatProgram(p))).toEqual(p)
+  })
+
   it('refuse une instruction inconnue avec le numéro de ligne', () => {
     expect(() => parseProgram('quand le drapeau est cliqué\nsauter')).toThrow(/Ligne 2/)
   })

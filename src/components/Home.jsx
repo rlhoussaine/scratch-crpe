@@ -75,7 +75,6 @@ export default function Home({ progress }) {
 
       <p className="home-note">
         Sujets officiels : <a href={SOURCE_URL} target="_blank" rel="noreferrer">devenirenseignant.gouv.fr</a>.
-        Le sujet EST MAT 2 de la session 2022 n'est pas encore dépouillé : les contributions sont bienvenues.
       </p>
     </div>
   )

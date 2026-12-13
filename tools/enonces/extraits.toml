@@ -13,6 +13,13 @@ debut = "EXERCICE 4"
 fin = "EXERCICE 5"
 
 [[extrait]]
+id = "2022-mat2-ex4"
+session = 2022
+sujet = "EST MAT 2"
+debut = "EXERCICE 4"
+fin = "EXERCICE 5"
+
+[[extrait]]
 id = "2022-mat3-ex4"
 session = 2022
 sujet = "EST MAT 3"
