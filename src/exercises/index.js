@@ -19,6 +19,9 @@ import ex2026mat4 from './2026-mat4.js'
 
 export const SOURCE_URL =
   'https://www.devenirenseignant.gouv.fr/les-sujets-des-epreuves-ecrites-du-crpe-externe-et-du-crpe-externe-special-899'
+export const LICENCE_URL = 'https://www.etalab.gouv.fr/licence-ouverte-open-licence/'
+export const REPO_URL = 'https://github.com/rlhoussaine/scratch-crpe'
+export const ISSUES_URL = `${REPO_URL}/issues/new?template=erreur.yml`
 
 /** Exercices Scratch extraits des annales, par ordre chronologique. */
 export const exercises = [

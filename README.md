@@ -1,5 +1,7 @@
 # Scratch au CRPE — les annales en action
 
+**➜ Site : <https://rlhoussaine.github.io/scratch-crpe/>**
+
 Application web qui rassemble **tous les exercices Scratch des sujets de
 mathématiques du CRPE (2022 → 2026)**, transcrits fidèlement depuis les sujets
 officiels, avec pour chacun :
@@ -13,6 +15,10 @@ officiels, avec pour chacun :
   (tracé, résultats ou enchaînement de touches comparés à la solution) ;
 - une **correction** rédigée, dont les réponses chiffrées sont confirmées par
   exécution dans les tests.
+
+> **Corrections non officielles.** Elles sont rédigées pour ce projet et
+> peuvent contenir des erreurs : vérifiez-les et
+> [signalez toute erreur](https://github.com/rlhoussaine/scratch-crpe/issues/new?template=erreur.yml).
 
 ## Démarrage
 
@@ -50,8 +56,8 @@ Le déploiement sur GitHub Pages est automatique à chaque push sur `main`
 
 Sujets dépouillés sans exercice Scratch : 2026 EST MAT 3, BAC+3 26-0914 et
 26-0916, exemples de sujets oraux BAC+3 n° 1 et n° 2. EST MAT 4 désigne le
-sujet supplémentaire de chaque session. Le sujet EST MAT 2 de 2022 n'était pas
-dans le corpus fourni.
+sujet supplémentaire de chaque session. Le sujet EST MAT 2 de 2022 n'est pas
+encore dépouillé : contributions bienvenues.
 
 ## Architecture
 
@@ -116,7 +122,26 @@ uv run extract-enonces --source Annales_CRPE.zip --source crpe-v2.zip
 uv run ruff check . && uv run pytest
 ```
 
+Les PDF et archives de sujets ne sont pas versionnés (`*.pdf` et `*.zip` sont
+ignorés) : on les télécharge depuis le site du ministère. Une illustration
+appartenant à un tiers se retire avec `masques` dans `extraits.toml`.
+
 ## Technologies
 
 React 18, Vite 6, Blockly 13 (rendu « zelos »), Canvas 2D, Vitest, ESLint 9 ;
 Python 3.11+, uv, ruff, PyMuPDF et Pillow pour l'outillage.
+
+## Licences et mentions
+
+- **Code et corrections** : licence [MIT](LICENSE).
+- **Énoncés et extraits des sujets** : © Ministère de l'Éducation nationale,
+  [sujets officiels du CRPE](https://www.devenirenseignant.gouv.fr/les-sujets-des-epreuves-ecrites-du-crpe-externe-et-du-crpe-externe-special-899),
+  réutilisés selon la [Licence Ouverte / Etalab 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) ;
+  les illustrations dont les droits appartiennent à des tiers ont été retirées.
+- **Scratch** est un projet de la Scratch Foundation, en collaboration avec le
+  Lifelong Kindergarten Group du MIT Media Lab, disponible gratuitement sur
+  <https://scratch.mit.edu>. Ce projet n'est ni affilié à la Scratch Foundation
+  ni approuvé par elle.
+- **Blockly** : licence Apache 2.0.
+
+Détails dans [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

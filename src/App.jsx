@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import ExercisePage from './components/ExercisePage.jsx'
+import Footer from './components/Footer.jsx'
 import Home from './components/Home.jsx'
 import Sidebar from './components/Sidebar.jsx'
 import { exercises, findExercise } from './exercises/index.js'
@@ -73,6 +74,7 @@ export default function App() {
           ) : (
             <Home progress={progress} />
           )}
+          <Footer />
         </main>
       </div>
     </div>

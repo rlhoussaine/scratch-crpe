@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { exerciseBlocks, program } from '../engine/verify.js'
-import { questionKey, SOURCE_URL } from '../exercises/index.js'
+import { LICENCE_URL, questionKey, SOURCE_URL } from '../exercises/index.js'
 import FigureThumb from './FigureThumb.jsx'
 import RichText from './RichText.jsx'
 import ScriptView from './ScriptView.jsx'
@@ -111,11 +111,18 @@ export default function ExercisePage({ exercise, progress, onVerified, previous,
               {showImage ? '▾' : '▸'} Extrait du sujet original
             </button>
             {showImage && (
-              <img
-                src={`${import.meta.env.BASE_URL}${exercise.image}`}
-                alt={`Extrait du sujet ${exercise.session} ${exercise.sujet}, ${exercise.exercice}`}
-                onError={() => setImageOk(false)}
-              />
+              <figure>
+                <img
+                  src={`${import.meta.env.BASE_URL}${exercise.image}`}
+                  alt={`Extrait du sujet ${exercise.session} ${exercise.sujet}, ${exercise.exercice}`}
+                  onError={() => setImageOk(false)}
+                />
+                <figcaption className="source-note">
+                  Source : CRPE session {exercise.session}, {exercise.sujet}, © Ministère de l'Éducation nationale
+                  (<a href={SOURCE_URL} target="_blank" rel="noreferrer">devenirenseignant.gouv.fr</a>) —{' '}
+                  <a href={LICENCE_URL} target="_blank" rel="noreferrer">Licence Ouverte / Etalab 2.0</a>.
+                </figcaption>
+              </figure>
             )}
           </div>
         )}

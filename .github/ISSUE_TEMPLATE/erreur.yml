@@ -1,0 +1,32 @@
+name: Signaler une erreur
+description: Erreur dans un énoncé, un programme, une correction ou une vérification automatique.
+title: "[Erreur] "
+labels: [erreur-contenu]
+body:
+  - type: input
+    id: exercice
+    attributes:
+      label: Exercice concerné
+      description: Session, sujet et numéro de question (ou lien vers la page).
+      placeholder: "2025 · EST MAT 2 · Exercice 5, question 3"
+    validations:
+      required: true
+  - type: dropdown
+    id: nature
+    attributes:
+      label: Nature de l'erreur
+      options:
+        - Correction fausse ou incomplète
+        - Énoncé ou programme mal transcrit
+        - Vérification automatique incorrecte
+        - Bug d'affichage ou de l'éditeur
+        - Autre
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Ce qui est affiché, ce qui devrait l'être et, si possible, la justification.
+    validations:
+      required: true
