@@ -5,7 +5,7 @@ description = "Extraction des extraits d'énoncés (exercices Scratch) depuis le
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "pymupdf>=1.24",
+    "pymupdf>=1.24,<2",  # 2.x tire onnxruntime, numpy… (≈ 200 Mo) sans gain pour cet outil
     "pillow>=10.0",
 ]
 

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { exerciseBlocks, program } from '../engine/verify.js'
 import { LICENCE_URL, questionKey, SOURCE_URL } from '../exercises/index.js'
 import FigureThumb from './FigureThumb.jsx'
@@ -71,11 +71,7 @@ export default function ExercisePage({ exercise, progress, onVerified, previous,
   const [showImage, setShowImage] = useState(false)
   const [imageOk, setImageOk] = useState(true)
 
-  useEffect(() => {
-    setTask(tasks[0] ?? programmeTask(exercise, exercise.programmes[0]))
-    setShowImage(false)
-    setImageOk(true)
-  }, [exercise, tasks])
+  // pas de remise à zéro à faire ici : App monte un ExercisePage par exercice (key={exercise.id})
 
   const blocks = exerciseBlocks(exercise)
   const openTask = (t) => {

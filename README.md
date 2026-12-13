@@ -128,7 +128,7 @@ appartenant à un tiers se retire avec `masques` dans `extraits.toml`.
 
 ## Technologies
 
-React 18, Vite 6, Blockly 13 (rendu « zelos »), Canvas 2D, Vitest, ESLint 9 ;
+React 19, Vite 8, Blockly 13 (rendu « zelos »), Canvas 2D, Vitest 5, ESLint 10 ;
 Python 3.11+, uv, ruff, PyMuPDF et Pillow pour l'outillage.
 
 ## Licences et mentions

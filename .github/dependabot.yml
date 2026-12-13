@@ -1,3 +1,4 @@
+# Une PR groupée par écosystème et par mois (montées majeures comprises).
 version: 2
 updates:
   - package-ecosystem: npm
@@ -7,12 +8,21 @@ updates:
     groups:
       npm:
         patterns: ["*"]
-        update-types: [minor, patch]
   - package-ecosystem: uv
     directory: /tools/enonces
     schedule:
       interval: monthly
+    groups:
+      uv:
+        patterns: ["*"]
+    ignore:
+      # PyMuPDF 2.x tire onnxruntime, numpy… (≈ 200 Mo) sans gain pour l'outil d'extraction
+      - dependency-name: pymupdf
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

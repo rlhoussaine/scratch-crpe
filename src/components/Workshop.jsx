@@ -97,7 +97,10 @@ export default function Workshop({ exercise, task, onVerified, verified }) {
     setKeysPressed([])
   }, [opts])
 
-  // changement de tâche : on recharge le travail sauvegardé ou le programme de départ
+  // changement de tâche : on recharge le travail sauvegardé ou le programme de départ.
+  // L'effet se synchronise avec des systèmes externes (localStorage, éditeur Blockly,
+  // exécution en cours) : la remise à zéro de l'état local en fait partie.
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     runToken.current = null
     setRunning(false)
@@ -109,6 +112,7 @@ export default function Workshop({ exercise, task, onVerified, verified }) {
     const saved = storage.get(storageKey, null)
     load(saved ?? stateFromCode(exercise, task.code))
   }, [task.key]) // eslint-disable-line react-hooks/exhaustive-deps
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const ghost = useMemo(() => {
     if (!showGhost || !atelier.solution) return null
