@@ -2,6 +2,8 @@
 # Chaque zone commence à l'ancre `debut` (cherchée après `apres` si renseigné)
 # et se termine juste avant l'ancre `fin` (sinon en bas de la page de début).
 # Les identifiants correspondent au champ `image` des exercices (src/exercises).
+# `masques` (facultatif) : zones à effacer, en fractions de l'image (x0, y0, x1, y1),
+# pour retirer les illustrations dont les droits appartiennent à des tiers.
 
 [[extrait]]
 id = "2022-mat1-ex4"
@@ -131,3 +133,4 @@ sujet = "BAC+3 · 1re épreuve (26-0915)"
 apres = "EXERCICE 4"
 debut = "Partie C"
 fin = "EXERCICE 5"
+masques = [[0.105, 0.11, 0.605, 0.33]]  # photo des médailles (© olympics.com)

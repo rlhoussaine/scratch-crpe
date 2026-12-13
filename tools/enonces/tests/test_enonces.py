@@ -1,8 +1,19 @@
+from pathlib import Path
+
 import pymupdf
 import pytest
 from PIL import Image
 
-from enonces.extraction import AncreIntrouvableError, Extrait, is_blank, locate, render
+from enonces.cli import load_config
+from enonces.extraction import (
+    AncreIntrouvableError,
+    Extrait,
+    apply_masks,
+    compact_blank_rows,
+    is_blank,
+    locate,
+    render,
+)
 from enonces.sujets import Sujet, identify
 
 
@@ -60,3 +71,26 @@ def test_render_skips_blank_zones(sujet_pdf):
     image = render(sujet_pdf, zones, dpi=50)
     assert not is_blank(image)
     assert is_blank(Image.new("RGB", (10, 10), "white"))
+
+
+def test_compact_blank_rows_shrinks_large_gaps_only():
+    image = Image.new("RGB", (20, 300), "white")
+    image.paste("black", (0, 0, 20, 10))
+    image.paste("black", (0, 210, 20, 220))
+    out = compact_blank_rows(image, max_gap=30)
+    assert out.height == 10 + 30 + 10 + 30
+    assert compact_blank_rows(Image.new("RGB", (5, 20), "black"), max_gap=3).height == 20
+
+
+def test_apply_masks_erases_area():
+    image = Image.new("RGB", (100, 100), "black")
+    out = apply_masks(image, ((0.0, 0.0, 0.5, 1.0),))
+    assert out.getpixel((10, 10)) == (255, 255, 255)
+    assert out.getpixel((90, 50)) == (0, 0, 0)
+    assert apply_masks(image, ()) is image
+
+
+def test_config_masques_are_tuples():
+    extraits = {e.id: e for e in load_config(Path(__file__).parents[1] / "extraits.toml")}
+    assert extraits["2026-bac3-ex4"].masques
+    assert all(len(m) == 4 for e in extraits.values() for m in e.masques)

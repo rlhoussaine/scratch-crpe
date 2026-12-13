@@ -22,7 +22,11 @@ def load_config(path: Path) -> list[Extrait]:
     """Lit la liste des extraits à produire."""
     with path.open("rb") as fh:
         data = tomllib.load(fh)
-    return [Extrait(**item) for item in data["extrait"]]
+    extraits = []
+    for item in data["extrait"]:
+        masques = tuple(tuple(m) for m in item.pop("masques", []))
+        extraits.append(Extrait(**item, masques=masques))
+    return extraits
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -66,7 +70,9 @@ def main(argv: list[str] | None = None) -> int:
             failures += 1
             continue
         target = args.output / f"{extrait.id}.webp"
-        render(doc, zones, dpi=args.dpi).save(target, "WEBP", quality=args.quality, method=6)
+        render(doc, zones, dpi=args.dpi, masques=extrait.masques).save(
+            target, "WEBP", quality=args.quality, method=6
+        )
         log.info(
             "%s ← pages %s (%d ko)", target.name, [z.page + 1 for z in zones], target.stat().st_size // 1024
         )
