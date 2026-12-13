@@ -86,7 +86,11 @@ export function* execute(program, stage, trigger = { kind: 'drapeau' }) {
       case 'repeter': {
         yield { node: ins }
         const times = Math.round(num(ins, 0, stage))
-        for (let i = 0; i < times; i++) yield* runList(ins.body ?? [], depth)
+        for (let i = 0; i < times; i++) {
+          // chaque tour compte : une boucle vide très longue ne doit pas figer la page
+          if (++steps > MAX_STEPS) throw new ScratchError('Programme trop long : boucle infinie ?', ins)
+          yield* runList(ins.body ?? [], depth)
+        }
         return
       }
       case 'appel': {

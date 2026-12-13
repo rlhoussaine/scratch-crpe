@@ -13,3 +13,7 @@ npm-debug.log*
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+
+# sujets officiels bruts (téléchargés, jamais versionnés)
+*.pdf
+*.zip

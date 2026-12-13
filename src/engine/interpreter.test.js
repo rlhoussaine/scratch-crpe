@@ -101,3 +101,12 @@ describe('compareDrawings', () => {
     expect(compareDrawings([seg(0, 0, 20, 0), seg(0, 0, 0, 20)], [seg(0, 0, 20, 0)]).extra).toBeGreaterThan(0.4)
   })
 })
+
+describe('Garde-fous', () => {
+  it('arrête une boucle vide démesurée sans figer la page', () => {
+    const start = Date.now()
+    const r = run('quand le drapeau est cliqué\nrépéter 1000000000 fois\n')
+    expect(r.error?.message).toMatch(/boucle infinie/)
+    expect(Date.now() - start).toBeLessThan(2000)
+  })
+})
